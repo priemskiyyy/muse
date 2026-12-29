@@ -1,0 +1,23 @@
+{
+  "name": "example-expo",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.tsx",
+  "scripts": {
+    "dev": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "lint:typescript": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@priemskiyyy/muse": "workspace:*",
+    "@priemskiyyy/muse-react": "workspace:*",
+    "expo": "58.1.5",
+    "react": "19.3.0",
+    "react-native": "0.88.2"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "example-server": "workspace:*"
+  }
+}

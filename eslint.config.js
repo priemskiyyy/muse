@@ -249,7 +249,7 @@ export default tseslint.config(
     },
   })),
   {
-    files: ["packages/{react,devtools}/src/**/*.{ts,tsx}"],
+    files: ["{packages/{react,devtools},examples/expo}/src/**/*.{ts,tsx}"],
     plugins: { "react-hooks": reactHooks },
     rules: {
       "react-hooks/rules-of-hooks": "error",
@@ -261,6 +261,7 @@ export default tseslint.config(
     files: [
       "packages/react/src/types/Register.ts",
       "tests/browser/src/muse.ts",
+      "examples/expo/src/muse.ts",
       "packages/react/src/hooks/server.fixture.ts",
       "**/*.contracts.{ts,tsx}",
     ],
