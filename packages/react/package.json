@@ -1,0 +1,62 @@
+{
+  "name": "@priemskiyyy/muse-react",
+  "version": "0.1.0",
+  "description": "React hooks for Muse: an answer that grows on the screen, as a typed union, on the web and on phones.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/muse.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/muse/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/muse",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/muse": ">=0.1.0 <0.2",
+    "react": ">=19.2.0 <20"
+  },
+  "devDependencies": {
+    "@priemskiyyy/muse": "workspace:*",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.2.7",
+    "jsdom": "27.4.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "react",
+    "react-native",
+    "hooks",
+    "streaming",
+    "typescript",
+    "muse"
+  ]
+}
