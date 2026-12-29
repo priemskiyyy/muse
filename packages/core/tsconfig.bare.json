@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": []
+  },
+  "include": [
+    "src/index.ts",
+    "src/client.ts",
+    "src/mock.ts",
+    "src/testing.ts",
+    "bare.d.ts"
+  ]
+}
