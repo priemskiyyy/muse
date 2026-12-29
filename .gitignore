@@ -11,3 +11,5 @@ dist/
 docs/.vitepress/cache/
 .expo/
 expo-env.d.ts
+examples/*/android/
+examples/*/ios/
