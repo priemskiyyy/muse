@@ -2,7 +2,7 @@
 
 ## @priemskiyyy/muse-tanstack Unreleased
 
-- Fixed: with OpenRouter, a stop did not reach the request when Node had tidied up its memory in between.
+- Fixed: with OpenRouter, a stop that comes before the answer begins reaches the request also when Node has tidied up its memory in between. The adapter needs [an `HTTPClient`](https://github.com/priemskiyyy/muse/blob/main/docs/models.md#a-stop-with-openrouter) for that. Without one, the request still stays open until the answer begins.
 
 ## @priemskiyyy/muse 0.1.0 - 2026-12-29
 

@@ -22,6 +22,8 @@ Two of the tests play random histories: up to twelve callers who come and leave 
 
 `testModel` is asked for the AI SDK with its own mock and with the real packages for Anthropic and OpenAI, and for TanStack AI with the real adapters for Anthropic, Gemini, Grok, OpenAI and OpenRouter. Only `fetch` is played there, with streams as the documentation of each provider shows them. For fourteen adapters a test reads the request itself: the limit has the name that this provider reads, and there is exactly one request, also when the provider is busy, broken or not there.
 
+The adapter for OpenRouter has an `HTTPClient` in these tests, because without one [a stop can get lost](./models.md#a-stop-with-openrouter). On 29 December 2026 that was also tried by hand, for both of its APIs, with a real server that does not answer, on Node 22.18, 24.18 and 26.3.
+
 Nobody has looked at the one for the Converse API of Bedrock like that, because it does not use `fetch`. Its name for the limit comes from its source.
 
 `testEmbedder` is asked for the AI SDK with its own mock. No real vectors were ever made, so nobody knows here how alike two sentences are for a real model.
