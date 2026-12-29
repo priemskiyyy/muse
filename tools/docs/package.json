@@ -1,0 +1,26 @@
+{
+  "name": "docs-libraries",
+  "private": true,
+  "description": "The libraries that the documentation shows beside Muse, so that its examples compile.",
+  "devDependencies": {
+    "@ai-sdk/openai": "4.0.145",
+    "@cloudflare/workers-types": "5.20261217.1",
+    "@effect/ai-openai": "4.2.2",
+    "@priemskiyyy/purse": "file:../../vendor/priemskiyyy-purse.tgz",
+    "@tanstack/ai": "1.16.0",
+    "@tanstack/ai-openai": "1.5.0",
+    "@tanstack/ai-openrouter": "1.4.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.2.7",
+    "ai": "7.1.21",
+    "effect": "4.2.2",
+    "hono": "5.0.5",
+    "pg": "8.23.1",
+    "postgres": "4.3.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}
