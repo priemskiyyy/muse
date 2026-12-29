@@ -1,0 +1,62 @@
+{
+  "name": "@priemskiyyy/muse-cli",
+  "version": "0.1.0",
+  "description": "The muse command: one question with its price, real answers for your tests, whether a prompt is still good, and what it has cost.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/muse.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/muse/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/muse",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "sideEffects": [
+    "./dist/muse.js"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "muse": "./dist/muse.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/muse": ">=0.1.0 <0.2"
+  },
+  "devDependencies": {
+    "@priemskiyyy/muse": "workspace:*"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "cli",
+    "eval",
+    "cost",
+    "testing",
+    "typescript",
+    "muse"
+  ]
+}
