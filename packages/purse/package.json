@@ -41,7 +41,7 @@
   },
   "devDependencies": {
     "@priemskiyyy/muse": "workspace:*",
-    "@priemskiyyy/purse": "file:../../vendor/priemskiyyy-purse.tgz"
+    "@priemskiyyy/purse": "0.1.0"
   },
   "keywords": [
     "ai",

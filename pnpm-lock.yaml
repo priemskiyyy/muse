@@ -240,8 +240,8 @@ importers:
         specifier: workspace:*
         version: link:../core
       '@priemskiyyy/purse':
-        specifier: file:../../vendor/priemskiyyy-purse.tgz
-        version: file:vendor/priemskiyyy-purse.tgz
+        specifier: 0.1.0
+        version: 0.1.0
 
   packages/react:
     devDependencies:
@@ -397,8 +397,8 @@ importers:
         specifier: 0.13.20
         version: 0.13.20
       '@priemskiyyy/purse':
-        specifier: file:../../vendor/priemskiyyy-purse.tgz
-        version: file:vendor/priemskiyyy-purse.tgz
+        specifier: 0.1.0
+        version: 0.1.0
       '@tanstack/ai':
         specifier: 1.16.0
         version: 1.16.0(@opentelemetry/api@1.10.0)(zod@4.6.7)
@@ -1776,9 +1776,8 @@ packages:
   '@poppinss/exception@1.2.3':
     resolution: {integrity: sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw==}
 
-  '@priemskiyyy/purse@file:vendor/priemskiyyy-purse.tgz':
-    resolution: {integrity: sha512-CkM4MzX6b5hYLX0Pedd8lt/ynAZZebk/2foYQA1LduEDJsXmvn80nKi84RpVH5fh7DJ2KZdPj1M4mNKrm/jJmw==, tarball: file:vendor/priemskiyyy-purse.tgz}
-    version: 0.0.0
+  '@priemskiyyy/purse@0.1.0':
+    resolution: {integrity: sha512-7kFZLXhoGtocd6Y/Zs+5dwblbAgZfmb5YjSMRrNifd3SQ3DtepJyfat4uCtX2aXRBp6dmfn8GQeat466xSRHVg==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
 
   '@protobufjs/aspromise@1.1.2':
@@ -6860,7 +6859,7 @@ snapshots:
 
   '@poppinss/exception@1.2.3': {}
 
-  '@priemskiyyy/purse@file:vendor/priemskiyyy-purse.tgz': {}
+  '@priemskiyyy/purse@0.1.0': {}
 
   '@protobufjs/aspromise@1.1.2': {}
 

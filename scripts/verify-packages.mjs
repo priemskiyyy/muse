@@ -297,7 +297,6 @@ try {
     "--no-audit",
     "--no-fund",
     ...tarballs,
-    path.join(workspace, "vendor/priemskiyyy-purse.tgz"),
   ]);
   lend(["zod", "@types/node"], workspace);
   lend(["miniflare"], path.join(workspace, "packages/d1"));
