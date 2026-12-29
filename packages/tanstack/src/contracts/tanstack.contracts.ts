@@ -1,3 +1,4 @@
+import { HTTPClient } from "@openrouter/sdk";
 import type { Model } from "@priemskiyyy/muse";
 import { openaiText } from "@tanstack/ai-openai";
 import { openRouterText } from "@tanstack/ai-openrouter";
@@ -13,7 +14,7 @@ export const writer: Model = tanstack({
   price,
 });
 export const backup: Model = tanstack({
-  adapter: openRouterText("openai/gpt-5.2"),
+  adapter: openRouterText("openai/gpt-5.2", { httpClient: new HTTPClient() }),
   price: null,
 });
 export const house: Model = tanstack({

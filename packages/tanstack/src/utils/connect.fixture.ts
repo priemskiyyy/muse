@@ -3,8 +3,6 @@ import { onTestFinished, vi } from "vitest";
 type Request = {
   body: string;
   signal: AbortSignal | undefined;
-  /** Node passes a stop on to a `Request` only as long as somebody holds it. */
-  held?: globalThis.Request;
 };
 
 const readRequest = async (
@@ -13,11 +11,7 @@ const readRequest = async (
 ): Promise<Request> => {
   // The client of OpenRouter makes a `Request`, and the other ones do not.
   if (input instanceof globalThis.Request) {
-    return {
-      body: await input.clone().text(),
-      signal: input.signal,
-      held: input,
-    };
+    return { body: await input.clone().text(), signal: input.signal };
   }
 
   return {

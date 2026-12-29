@@ -6,6 +6,7 @@
     "@ai-sdk/openai": "4.0.145",
     "@cloudflare/workers-types": "5.20261217.1",
     "@effect/ai-openai": "4.2.2",
+    "@openrouter/sdk": "0.13.20",
     "@priemskiyyy/purse": "file:../../vendor/priemskiyyy-purse.tgz",
     "@tanstack/ai": "1.16.0",
     "@tanstack/ai-openai": "1.5.0",

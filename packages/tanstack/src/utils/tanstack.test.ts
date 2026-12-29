@@ -3,6 +3,7 @@ import type { Question } from "@priemskiyyy/muse";
 import { testModel } from "@priemskiyyy/muse/testing";
 import type { ModelScene } from "@priemskiyyy/muse/testing";
 import { ollamaText } from "@tanstack/ai-ollama";
+import { createOpenRouterText } from "@tanstack/ai-openrouter";
 import { ADAPTERS } from "src/utils/ADAPTERS.fixture";
 import { connect } from "src/utils/connect.fixture";
 import { CALLS, PROTOCOLS, SHY } from "src/utils/PROTOCOLS.fixture";
@@ -85,7 +86,26 @@ for (const name of NAMES) {
 // The adapter for Gemini goes around `wrapFetch`, and gives the signal to `fetch` itself.
 const WRAPPED = NAMES.filter((name) => name !== "gemini");
 
-// The adapter for OpenRouter lets go of the `Request` with the signal, and when Node tidies up its memory, `fetch` hears of no stop any more.
+test("openrouter: a stop gets lost in an adapter without an `HTTPClient`", async () => {
+  const stop = new AbortController();
+  const requests = connect(waitForStop);
+  const adapter = createOpenRouterText("openai/gpt-5.2", "key");
+
+  const end = tanstack({ adapter, price: PRICE }).ask(
+    createQuestion({ signal: stop.signal }),
+  );
+
+  await expect.poll(() => requests).toHaveLength(1);
+  tidy();
+  stop.abort();
+
+  expect(await end).toMatchObject({ status: "unavailable" });
+
+  // When this one says `true`, TanStack/ai#2694 has arrived. Then `follow` in `openLine.ts`, the `HTTPClient` in the fixture and the note in the documentation can go.
+  expect(requests[0]?.signal?.aborted).toBe(false);
+});
+
+// An adapter can lose the stop on the way to `fetch`, as the one for OpenRouter does.
 test.each(WRAPPED)(
   "%s: a stop ends an answer that has begun, also when `fetch` does not hear of it",
   async (name) => {
