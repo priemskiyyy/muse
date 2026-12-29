@@ -2,7 +2,7 @@
 
 **An answer of a model on a screen, while it grows.** The hook for [Muse](https://github.com/priemskiyyy/muse).
 
-> Not published yet, and nobody has seen it on a phone. [What was checked](https://github.com/priemskiyyy/muse/blob/main/docs/verification.md).
+> This is the first version, and nobody has seen it on a phone yet. [What was checked](https://github.com/priemskiyyy/muse/blob/main/docs/verification.md).
 
 ```sh
 pnpm add @priemskiyyy/muse @priemskiyyy/muse-react

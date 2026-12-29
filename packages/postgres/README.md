@@ -2,7 +2,7 @@
 
 **Kept answers of [Muse](https://github.com/priemskiyyy/muse) in your PostgreSQL.** One `for` is paid once, on however many servers.
 
-> Not published yet. [What was checked](https://github.com/priemskiyyy/muse/blob/main/docs/verification.md).
+> This is the first version. [What was checked](https://github.com/priemskiyyy/muse/blob/main/docs/verification.md).
 
 ```sh
 pnpm add @priemskiyyy/muse @priemskiyyy/muse-postgres

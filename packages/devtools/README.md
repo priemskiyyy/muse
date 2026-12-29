@@ -2,7 +2,7 @@
 
 **A panel for your page that shows every question of a [Muse](https://github.com/priemskiyyy/muse):** how it ended, which models were asked, what it cost and how long it took. It is for you, and not for your users.
 
-> Not published yet. [What was checked](https://github.com/priemskiyyy/muse/blob/main/docs/verification.md).
+> This is the first version. [What was checked](https://github.com/priemskiyyy/muse/blob/main/docs/verification.md).
 
 ```sh
 pnpm add -D @priemskiyyy/muse @priemskiyyy/muse-devtools
