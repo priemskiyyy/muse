@@ -1,6 +1,6 @@
 # Changelog
 
-## @priemskiyyy/muse 0.1.0 - Unreleased
+## @priemskiyyy/muse 0.1.0 - 2026-12-29
 
 The first version.
 
@@ -16,27 +16,27 @@ The first version.
 - `createTape`, `evaluate`, `compareEvaluations` and `guessLanguage`, also in `/testing`, for real answers.
 - A skill for coding agents, `ask-a-model`, inside the package.
 
-## @priemskiyyy/muse-ai 0.1.0 - Unreleased
+## @priemskiyyy/muse-ai 0.1.0 - 2026-12-29
 
 The first version: `ai({ model, price })` and `aiEmbedder({ model, price })`, for the AI SDK 7.
 
-## @priemskiyyy/muse-tanstack 0.1.0 - Unreleased
+## @priemskiyyy/muse-tanstack 0.1.0 - 2026-12-29
 
 The first version: `tanstack({ adapter, price, limit })`, for TanStack AI 1.16.
 
-## @priemskiyyy/muse-hono 0.1.0 - Unreleased
+## @priemskiyyy/muse-hono 0.1.0 - 2026-12-29
 
 The first version: `hono({ muse, open, budget, for })`, for Hono 5.
 
-## @priemskiyyy/muse-react 0.1.0 - Unreleased
+## @priemskiyyy/muse-react 0.1.0 - 2026-12-29
 
 The first version: `MuseProvider`, `usePrompt` and `useMuse`, for React 19.
 
-## @priemskiyyy/muse-effect 0.1.0 - Unreleased
+## @priemskiyyy/muse-effect 0.1.0 - 2026-12-29
 
 The first version: `effect(muse)` and `model(languageModel, { price, limit })`, for Effect 4.2.
 
-## @priemskiyyy/muse-postgres 0.1.0 - Unreleased
+## @priemskiyyy/muse-postgres 0.1.0 - 2026-12-29
 
 The first version: `postgres({ sql })` for postgres.js and Bun, `/pg`, `/drizzle`, `/kysely`, `/pglite`, and a `driver` for everything else.
 
@@ -44,14 +44,14 @@ The first version: `postgres({ sql })` for postgres.js and Bun, `/pg`, `/drizzle
 
 The first version: `d1({ db })`. It needs `@priemskiyyy/d1`, which is not released yet.
 
-## @priemskiyyy/muse-cli 0.1.0 - Unreleased
+## @priemskiyyy/muse-cli 0.1.0 - 2026-12-29
 
 The first version: the command `muse` with `ask`, `record`, `eval`, `attack`, `stress` and `cost`, and `config()` for its `muse.config.ts`.
 
-## @priemskiyyy/muse-devtools 0.1.0 - Unreleased
+## @priemskiyyy/muse-devtools 0.1.0 - 2026-12-29
 
 The first version: `MuseDevtools`, also for React in `/react`, and `watch({ muse, allow })` in `/server`.
 
-## @priemskiyyy/muse-purse 0.1.0 - Unreleased
+## @priemskiyyy/muse-purse 0.1.0 - 2026-12-29
 
 The first version: `purse({ own, customer, price })` and `usd(dollars)`, for Purse 0.1.
