@@ -2,7 +2,7 @@
 
 All packages have the same version. Each one has its own tag, such as `muse-v0.1.0`. A GitHub release with that tag starts `publish.yml`: it checks the version, runs every check, waits for you, and publishes the file that was checked. Nothing else publishes.
 
-`muse` comes first, because all the others need it. `muse-d1` waits for `@priemskiyyy/d1`, so leave it out until that one is on npm.
+`muse` comes first, because all the others need it. `muse-d1` is not on npm yet, so somebody publishes its first version by hand, as in [The first release](#the-first-release).
 
 ## Before a release
 

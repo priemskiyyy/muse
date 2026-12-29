@@ -44,7 +44,7 @@ Look up the prices in `tests/real/src/createLines.fixture.ts` first. Behind a pr
 
 ## The databases
 
-`testStore` has the laws of a store: of many who come at once one gets the lease, a lease that is over goes to the next one, and whoever lost it can neither write nor delete. They are asked on a real PostgreSQL 16 through postgres.js, pg, Drizzle, Kysely, PGlite and the client of Bun, and on D1 inside of the runtime of Cloudflare.
+`testStore` has the laws of a store: of many who come at once one gets the lease, a lease that is over goes to the next one, and whoever lost it can neither write nor delete. They are asked on a real PostgreSQL 16 through postgres.js, pg, Drizzle, Kysely, PGlite and the client of Bun, and on D1 inside of the runtime of Cloudflare, on one machine. **Nobody has deployed `muse-d1` to Cloudflare yet.**
 
 **Law 5 is asked with four processes** that share nothing but the database. They ask the same forty questions at the same moment, the model fails every third time, and at the end each good answer has one bill. A fifth process dies in the middle, and the next one gets its question when its time is over.
 
