@@ -1,5 +1,5 @@
+import type { Duration } from "@priemskiyyy/noon";
 import type { Because } from "src/types/Because";
-import type { Duration } from "src/types/Duration";
 import type { TooExpensive } from "src/types/TooExpensive";
 
 /** Why there is no good answer, before somebody adds up what it cost. */

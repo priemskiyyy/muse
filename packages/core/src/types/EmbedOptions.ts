@@ -1,4 +1,4 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 
 /**
  * Which embedders are asked, and what it may cost.

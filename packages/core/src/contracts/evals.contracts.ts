@@ -1,6 +1,6 @@
 import { prompts } from "src/laws/prompts.fixture";
 import { createBudget, Muse } from "src/index";
-import type { Costs } from "src/index";
+import type { CostLine, Costs } from "src/index";
 import { createMemoryCosts, createMockModel } from "src/mock";
 import {
   compareEvaluations,
@@ -89,6 +89,18 @@ for (const runner of [test, nodeTest]) {
 }
 
 export const costs: Costs | null = muse.costs;
+
+const spent = {
+  prompt: "fact",
+  model: "writer",
+  attempts: 1,
+  micro: 300,
+  unknown: 0,
+};
+
+export const line: CostLine = { ...spent, day: "2026-12-28" };
+// @ts-expect-error a day is written as `2026-12-28`
+export const wrong: CostLine = { ...spent, day: "28.12.2026" };
 
 // @ts-expect-error nobody knows then whether `days` does something
 testCosts({ name: "memory", test, open: () => createMemoryCosts() });

@@ -1,3 +1,4 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { describePoorPrompt } from "src/testing/internal/describePoorPrompt";
 import { describeSilence } from "src/testing/internal/describeSilence";
 import { createStage } from "src/testing/internal/createStage";
@@ -5,7 +6,6 @@ import { readGood } from "src/testing/internal/readGood";
 import { SCENES } from "src/testing/internal/SCENES";
 import { watch } from "src/testing/internal/watch";
 import type { AttackOptions } from "src/types/AttackOptions";
-import type { Duration } from "src/types/Duration";
 import type { AnyMuse } from "src/types/internal/AnyMuse";
 import type { Models } from "src/types/Models";
 import type { PromptModels } from "src/types/PromptModels";

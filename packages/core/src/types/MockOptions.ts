@@ -1,4 +1,4 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 
 /**
  * How a mock model does what it is told: how long it takes for it, where it stops to think, and for which prompt it is meant.

@@ -154,6 +154,12 @@ const pack = ({ directory, manifest }) => {
     assert(files.includes(required), `${manifest.name} ships no ${required}`);
   }
 
+  assert.equal(
+    files.includes("dist/noon/LICENSE"),
+    files.some((file) => /^dist\/noon\/.+\.js$/.test(file)),
+    `${manifest.name} ships Noon without its license`,
+  );
+
   assert.deepEqual(
     files.filter((file) =>
       /^src\/|\.(?:test|fixture|contracts)\.|\/contracts\//.test(file),

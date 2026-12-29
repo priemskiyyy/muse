@@ -1,4 +1,4 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 import type { ModelScene } from "src/types/ModelScene";
 import type { ModelSuite } from "src/types/ModelSuite";
 import type { Question } from "src/types/Question";

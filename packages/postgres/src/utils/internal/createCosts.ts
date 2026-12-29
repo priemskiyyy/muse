@@ -1,6 +1,7 @@
 import type { CostLine, Costs } from "@priemskiyyy/muse";
 import type { Driver } from "src/types/Driver";
 import type { Row } from "src/types/Row";
+import { readDay } from "src/utils/internal/readDay";
 import { readText } from "src/utils/internal/readText";
 
 // In one order for everybody, or two servers that write the same rows would wait for each other for ever.
@@ -26,7 +27,7 @@ const readLine = (row: Row): CostLine => {
   const count = (column: string) => Number.parseInt(readText(row, column), 10);
 
   return {
-    day: readText(row, "day"),
+    day: readDay(row, "day"),
     prompt: readText(row, "prompt"),
     model: readText(row, "model"),
     attempts: count("attempts"),

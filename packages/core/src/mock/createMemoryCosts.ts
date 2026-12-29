@@ -1,5 +1,6 @@
 import type { CostLine } from "src/types/CostLine";
 import type { Costs } from "src/types/Costs";
+import { toDay } from "src/utils/internal/toDay";
 
 const DAY = 24 * 60 * 60 * 1_000;
 
@@ -20,12 +21,9 @@ export const createMemoryCosts = ({
 }: { now?: () => number } = {}): Costs => {
   const rows = new Map<string, CostLine>();
 
-  const toDay = (before: number) =>
-    new Date(now() - before * DAY).toISOString().slice(0, 10);
-
   return {
     add: async (lines) => {
-      const day = toDay(0);
+      const day = toDay(now());
 
       for (const line of lines) {
         const key = JSON.stringify([day, line.prompt, line.model]);
@@ -41,7 +39,7 @@ export const createMemoryCosts = ({
       }
     },
     read: async ({ days }) => {
-      const first = toDay(days - 1);
+      const first = toDay(now() - (days - 1) * DAY);
 
       return [...rows.values()].filter(({ day }) => day >= first);
     },

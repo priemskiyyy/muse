@@ -1,4 +1,4 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 
 /**
  * What a stranger hears: how it ended, and no price, no model and no issue of an answer. `running` is only there when the server keeps answers.

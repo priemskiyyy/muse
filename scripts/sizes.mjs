@@ -2,7 +2,7 @@
 export const sizes = {
   "the core": {
     code: 'export { Muse, prompt } from "@priemskiyyy/muse";',
-    limit: 10_500,
+    limit: 11_000,
   },
   "only a prompt": {
     code: 'export { prompt, say, untrusted } from "@priemskiyyy/muse";',

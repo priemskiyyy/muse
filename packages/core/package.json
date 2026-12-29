@@ -69,5 +69,8 @@
     "typescript",
     "muse",
     "tanstack-intent"
-  ]
+  ],
+  "devDependencies": {
+    "@priemskiyyy/noon": "0.1.0"
+  }
 }

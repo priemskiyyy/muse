@@ -7,6 +7,7 @@ import {
   option,
   record,
 } from "fast-check";
+import type { Duration } from "@priemskiyyy/noon";
 import { createWorld } from "src/laws/createWorld.fixture";
 import { direct } from "src/laws/direct.fixture";
 import { HONEST } from "src/laws/HONEST.fixture";
@@ -14,7 +15,6 @@ import { createMemoryCosts } from "src/mock/createMemoryCosts";
 import { createMemoryStore } from "src/mock/createMemoryStore";
 import { sleep } from "src/mock/internal/sleep";
 import type { Budget } from "src/types/Budget";
-import type { Duration } from "src/types/Duration";
 import type { Failure } from "src/types/Failure";
 import { createBudget } from "src/utils/createBudget";
 import { MICRO } from "src/utils/internal/MICRO";
