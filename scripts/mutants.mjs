@@ -843,6 +843,42 @@ export const mutants = [
     after: "if (controller !== null) {\n        value",
   },
   {
+    name: "client: nobody hears that an open line is silent",
+    file: `${internal}/createWatch.ts`,
+    before: "onSilence();",
+    after: "",
+  },
+  {
+    name: "client: a phone that has slept gives up at once",
+    file: `${internal}/createWatch.ts`,
+    before: "wait(PATIENCE);",
+    after: "wait(1);",
+  },
+  {
+    name: "client: a slow line is a silent one",
+    file: `${internal}/readEvents.ts`,
+    before: "  for (;;) {\n    hear();\n",
+    after: "  hear();\n\n  for (;;) {",
+  },
+  {
+    name: "client: a line that is given up stays open",
+    file: `${internal}/startClientRun.ts`,
+    before: "would write on.\n      stop();",
+    after: "would write on.",
+  },
+  {
+    name: "client: a line is watched after its end",
+    file: `${internal}/startClientRun.ts`,
+    before: "watch.end();",
+    after: "",
+  },
+  {
+    name: "client: a line that speaks after its end is watched again",
+    file: `${internal}/startClientRun.ts`,
+    before: "if (isOpen) {\n        watch",
+    after: "if (controller !== null) {\n        watch",
+  },
+  {
     name: "client: a page of a proxy is an answer",
     file: `${internal}/readResponse.ts`,
     before: "isPublicAnswer(value)",

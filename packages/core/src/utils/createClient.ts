@@ -59,13 +59,13 @@ export function createClient({
   ) =>
     startClientRun({
       signal,
-      receive: async ({ show, signal: stopped }) => {
+      receive: async ({ hear, show, signal: stopped }) => {
         const response = await send(prompt, { accept, input, signal: stopped });
         const type = response.headers.get("content-type") ?? "";
 
         // A server that keeps its answers has no stream, and an input that is wrong needs none.
         if (type.includes("text/event-stream")) {
-          return readEvents(response, show);
+          return readEvents(response, { show, hear });
         }
 
         return readResponse(response);

@@ -2,6 +2,7 @@ import type { AnyAnswer } from "src/types/internal/AnyAnswer";
 import type { PublicEvent } from "src/types/internal/PublicEvent";
 import type { Shown } from "src/types/internal/Shown";
 import type { ObservableValue } from "src/types/ObservableValue";
+import { BEAT } from "src/utils/internal/BEAT";
 import { createPatch } from "src/utils/internal/createPatch";
 import { toPublic } from "src/utils/internal/toPublic";
 
@@ -11,9 +12,6 @@ type Watched = ObservableValue<State> & {
   stop: () => void;
   answer: Promise<AnyAnswer>;
 };
-
-/** Some proxies close a line that is silent for half a minute, and a model may think for longer than that. */
-const BEAT = 15_000;
 
 const waitForChange = ({ subscribe }: Watched) =>
   new Promise<void>((resolve) => {

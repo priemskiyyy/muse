@@ -7,7 +7,7 @@ import { LOST } from "src/utils/internal/LOST";
 /** Shows an answer while it grows, and gives its end. A line that breaks before the last event is whole gives no answer, however much was there. */
 export const readEvents = async (
   response: Awaited<ReturnType<ClientFetch>>,
-  show: (shown: PublicShown) => void,
+  { hear, show }: { show: (shown: PublicShown) => void; hear: () => void },
 ): Promise<AnyPublicAnswer> => {
   const read = createEventReader(show);
 
@@ -19,6 +19,8 @@ export const readEvents = async (
   const decoder = new TextDecoder();
 
   for (;;) {
+    hear();
+
     const { done, value } = await reader.read();
 
     if (done) {
