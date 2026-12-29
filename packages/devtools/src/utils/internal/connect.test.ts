@@ -23,6 +23,10 @@ class Line extends EventTarget {
     this.dispatchEvent(new MessageEvent("message", { data }));
   }
 
+  beat() {
+    this.dispatchEvent(new MessageEvent("beat", { data: "still here" }));
+  }
+
   break(isForGood: boolean) {
     this.readyState = isForGood ? Line.CLOSED : 0;
     this.dispatchEvent(new Event("error"));
@@ -127,4 +131,46 @@ test("a server that is not there yet is asked again, until nobody listens", () =
   leave();
   vi.advanceTimersByTime(60_000);
   expect(Line.lines).toHaveLength(2);
+});
+
+test("a line that is open and silent is opened again, and one that beats is not", () => {
+  const { leave, source } = open();
+  const [line] = Line.lines;
+
+  line?.say(JSON.stringify(LIST));
+
+  for (const speak of [() => line?.say("[]"), () => line?.beat()]) {
+    vi.advanceTimersByTime(44_999);
+    speak();
+  }
+
+  vi.advanceTimersByTime(44_999);
+  expect(source.get().line).toBe("open");
+  expect(Line.lines).toHaveLength(1);
+
+  vi.advanceTimersByTime(1);
+  expect(source.get().line).toBe("lost");
+  expect(Line.lines).toMatchObject([
+    { readyState: Line.CLOSED },
+    { readyState: 1 },
+  ]);
+
+  // The new one is watched as well, as soon as it speaks.
+  Line.lines[1]?.say("[]");
+  expect(source.get()).toEqual({ list: [], line: "open" });
+  vi.advanceTimersByTime(45_000);
+  expect(Line.lines).toHaveLength(3);
+
+  leave();
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+test("a line that the browser opens again itself is not opened twice", () => {
+  const { leave } = open();
+
+  Line.lines[0]?.break(false);
+  vi.advanceTimersByTime(60_000);
+  expect(Line.lines).toHaveLength(1);
+  leave();
+  expect(vi.getTimerCount()).toBe(0);
 });

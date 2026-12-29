@@ -338,6 +338,8 @@
   "devtools: a slow reader hears every beat": "|units| packages/devtools/src/utils/watch.test.ts > somebody who does not read hears no beats of the last hour",
   "devtools: a server that comes back is not found": "|units| packages/devtools/src/utils/internal/connect.test.ts > a server that is not there yet is asked again, until nobody listens",
   "devtools: two lines after one broke": "|units| packages/devtools/src/utils/internal/connect.test.ts > a line that broke is lost, and the browser opens it again itself",
+  "devtools: a silent line is a good one": "|units| packages/devtools/src/utils/internal/connect.test.ts > a line that is open and silent is opened again, and one that beats is not",
+  "devtools: a line that broke is opened twice": "|units| packages/devtools/src/utils/internal/connect.test.ts > a line that broke is lost, and the browser opens it again itself",
   "devtools: the line stays open": "|units| packages/devtools/src/components/MuseDevtools.test.tsx > it opens a line to a server, and closes it",
   "devtools: it tries again when nobody looks": "|units| packages/devtools/src/utils/internal/connect.test.ts > a server that is not there yet is asked again, until nobody listens",
   "devtools: whatever answers is believed": "|units| packages/devtools/src/utils/internal/connect.test.ts > what comes is shown, and what somebody else says is not",

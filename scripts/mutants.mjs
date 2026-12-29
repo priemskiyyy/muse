@@ -2146,18 +2146,33 @@ on conflict`,
     after: `if (events.readyState !== EventSource.OPEN)`,
   },
   {
+    name: `devtools: a silent line is a good one`,
+    file: `packages/devtools/src/utils/internal/connect.ts`,
+    before: `events.addEventListener("beat", hear);`,
+    after: `events.addEventListener("beat", () => clearTimeout(timer));`,
+  },
+  {
+    name: `devtools: a line that broke is opened twice`,
+    file: `packages/devtools/src/utils/internal/connect.ts`,
+    before: `          clearTimeout(timer);
+          set({ line: "lost" });`,
+    after: `          set({ line: "lost" });`,
+  },
+  {
     name: `devtools: the line stays open`,
     file: `packages/devtools/src/utils/internal/connect.ts`,
     before: `        events.close();
-`,
-    after: ``,
+      };`,
+    after: `      };`,
   },
   {
     name: `devtools: it tries again when nobody looks`,
     file: `packages/devtools/src/utils/internal/connect.ts`,
     before: `        clearTimeout(timer);
-`,
-    after: ``,
+        events.close();
+      };`,
+    after: `        events.close();
+      };`,
   },
   {
     name: `devtools: whatever answers is believed`,
