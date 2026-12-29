@@ -3,6 +3,8 @@ import { endWith } from "src/utils/endWith";
 
 /**
  * Ends with the first of them, and holds on to it. The adapter for OpenRouter gives the signal of a `Request` that nobody holds, and Node forgets both when it tidies up its memory. A stop would not reach the provider then.
+ *
+ * `next` of that adapter makes one more `Request`, and nobody can hold that from here. So the documentation asks for an `HTTPClient`, which does.
  */
 const follow = (signals: (AbortSignal | null | undefined)[]) => {
   const follower = new AbortController();

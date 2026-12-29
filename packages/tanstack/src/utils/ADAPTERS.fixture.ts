@@ -1,3 +1,4 @@
+import { HTTPClient } from "@openrouter/sdk";
 import type { AnyTextAdapter } from "@tanstack/ai";
 import { createAnthropicChat } from "@tanstack/ai-anthropic";
 import {
@@ -20,7 +21,7 @@ import {
   createOpenRouterText,
 } from "@tanstack/ai-openrouter";
 
-/** Every adapter that Muse says it knows, as a user has it: with a key, and with the retries that it has by itself. */
+/** Every adapter that Muse says it knows, as a user has it: with a key, with the retries that it has by itself, and with the client that the documentation asks for. */
 export const ADAPTERS: { [name: string]: () => AnyTextAdapter } = {
   anthropic: () => createAnthropicChat("claude-opus-4-8", "key"),
   bedrock: () => createBedrockChat("openai.gpt-oss-120b-1:0", "key"),
@@ -39,7 +40,12 @@ export const ADAPTERS: { [name: string]: () => AnyTextAdapter } = {
   ollama: () => ollamaText("llama3.3:latest"),
   openai: () => createOpenaiChat("gpt-5.2", "key"),
   "openai-chat": () => createOpenaiChatCompletions("gpt-5.2", "key"),
-  openrouter: () => createOpenRouterText("openai/gpt-5.2", "key"),
+  openrouter: () =>
+    createOpenRouterText("openai/gpt-5.2", "key", {
+      httpClient: new HTTPClient(),
+    }),
   "openrouter-responses": () =>
-    createOpenRouterResponsesText("openai/gpt-5.2", "key"),
+    createOpenRouterResponsesText("openai/gpt-5.2", "key", {
+      httpClient: new HTTPClient(),
+    }),
 };
