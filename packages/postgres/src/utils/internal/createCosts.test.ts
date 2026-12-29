@@ -35,3 +35,13 @@ test("the costs of the last days are the ones of today and before, and no older 
 
   expect(await read(1)).toEqual([5]);
 });
+
+test("a day that is none is noticed", async () => {
+  const { costs } = postgres({
+    driver: { query: async () => [{ day: "28.12.2026" }] },
+  });
+
+  await expect(costs.read({ days: 1 })).rejects.toThrow(
+    'PostgreSQL answered "28.12.2026" for "day", and that is no day.',
+  );
+});

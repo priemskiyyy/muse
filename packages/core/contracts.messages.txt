@@ -32,6 +32,8 @@ src/contracts/embed.contracts.ts
 src/contracts/evals.contracts.ts
   nobody has given a signal
     TS2367 This comparison appears to be unintentional because the types '"cut off" | "done" | "invalid" | "refused" | "too expensive" | "unavailable"' and '"stopped"' have no overlap.
+  a day is written as `2026-12-28`
+    TS2322 Type '"28.12.2026"' is not assignable to type '`${number}-01-01` | `${number}-01-02` | `${number}-01-03` | `${ ...  `${number}-12-29` | `${number}-12-26` | `${number}-12-27` | `${number}-12-28` | `${number}-12-30` | `${number}-12-31`'.
   nobody knows then whether `days` does something
     TS2345 Argument of type '{ name: string; test: TestAPI; open: () => Costs; }' is not assignable to parameter of type 'CostsSuite'.
       Property 'write' is missing in type '{ name: string; test: TestAPI; open: () => Costs; }' but required in type 'CostsSuite'.

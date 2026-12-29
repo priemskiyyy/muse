@@ -1,4 +1,4 @@
-import { parseDuration } from "src/utils/internal/parseDuration";
+import { toTimer } from "src/utils/internal/toTimer";
 import { expect, test } from "vitest";
 
 test.each([
@@ -9,7 +9,7 @@ test.each([
   ["1h", 3_600_000],
   ["24d", 2_073_600_000],
 ])("%s is %d milliseconds", (duration, milliseconds) => {
-  expect(parseDuration(duration)).toBe(milliseconds);
+  expect(toTimer(duration)).toBe(milliseconds);
 });
 
 test.each([
@@ -25,5 +25,10 @@ test.each([
   "1S",
   "1y",
 ])("%j is none", (duration) => {
-  expect(parseDuration(duration)).toBeNull();
+  expect(toTimer(duration)).toBeNull();
+});
+
+test("a list with a duration in it is none, although its text is one", () => {
+  expect(`${["2s"]}`).toBe("2s");
+  expect(toTimer(["2s"])).toBeNull();
 });

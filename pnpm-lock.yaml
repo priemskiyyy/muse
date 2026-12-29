@@ -130,7 +130,11 @@ importers:
         specifier: workspace:*
         version: link:../core
 
-  packages/core: {}
+  packages/core:
+    devDependencies:
+      '@priemskiyyy/noon':
+        specifier: 0.1.0
+        version: 0.1.0
 
   packages/d1:
     devDependencies:
@@ -140,6 +144,9 @@ importers:
       '@priemskiyyy/muse':
         specifier: workspace:*
         version: link:../core
+      '@priemskiyyy/noon':
+        specifier: 0.1.0
+        version: 0.1.0
       miniflare:
         specifier: 5.20261217.1
         version: 5.20261217.1(@types/node@22.20.8)
@@ -215,6 +222,9 @@ importers:
       '@priemskiyyy/muse':
         specifier: workspace:*
         version: link:../core
+      '@priemskiyyy/noon':
+        specifier: 0.1.0
+        version: 0.1.0
       '@types/bun':
         specifier: 1.5.0
         version: 1.5.0
@@ -1775,6 +1785,9 @@ packages:
 
   '@poppinss/exception@1.2.3':
     resolution: {integrity: sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw==}
+
+  '@priemskiyyy/noon@0.1.0':
+    resolution: {integrity: sha512-rHITUgEl0jeWtN/AUNautT6VNV+BhIgRqTFNeL4x4sz7AA5exofj2BBAXVubmDwTdiVPrN/LSAA2UMtT0ypV2Q==}
 
   '@priemskiyyy/purse@0.1.0':
     resolution: {integrity: sha512-7kFZLXhoGtocd6Y/Zs+5dwblbAgZfmb5YjSMRrNifd3SQ3DtepJyfat4uCtX2aXRBp6dmfn8GQeat466xSRHVg==}
@@ -6858,6 +6871,8 @@ snapshots:
       supports-color: 10.2.2
 
   '@poppinss/exception@1.2.3': {}
+
+  '@priemskiyyy/noon@0.1.0': {}
 
   '@priemskiyyy/purse@0.1.0': {}
 

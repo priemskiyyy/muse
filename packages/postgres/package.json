@@ -64,6 +64,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "0.6.4",
     "@priemskiyyy/muse": "workspace:*",
+    "@priemskiyyy/noon": "0.1.0",
     "@types/bun": "1.5.0",
     "@types/pg": "8.23.1",
     "drizzle-orm": "0.45.4",

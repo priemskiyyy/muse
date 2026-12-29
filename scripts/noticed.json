@@ -294,6 +294,8 @@
   "postgres: a day is the one of the connection": "|postgres| packages/postgres/src/utils/internal/createCosts.test.ts > the costs of the last days are the ones of today and before, and no older ones",
   "postgres: a day more than you asked for": "|postgres| packages/postgres/src/utils/internal/createCosts.test.ts > the costs of the last days are the ones of today and before, and no older ones",
   "d1: the last one to write a cost wins": "|workerd| packages/d1/src/d1.test.ts > D1: every sum grows, and no other one with it",
+  "d1: a day that is none is handed out": "|workerd| packages/d1/src/d1.test.ts > a day that is none is noticed",
+  "postgres: a day that is none is handed out": "|postgres| packages/postgres/src/utils/internal/createCosts.test.ts > a day that is none is noticed",
   "d1: a day more than you asked for": "|workerd| packages/d1/src/d1.test.ts > the costs of the last days are the ones of today and before, and no older ones",
   "budgets: a run with a budget leaves the one of the Muse": "|units| packages/core/src/laws/twoBudgets.test.ts > every question is paid from the budget of the Muse, however it is asked",
   "budgets: the big one hears nothing of what was used": "|units| packages/core/src/laws/twoBudgets.test.ts > every question is paid from the budget of the Muse, however it is asked",

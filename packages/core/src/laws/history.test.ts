@@ -7,13 +7,13 @@ import {
   option,
   record,
 } from "fast-check";
+import type { Duration } from "@priemskiyyy/noon";
 import { createWorld } from "src/laws/createWorld.fixture";
 import { direct } from "src/laws/direct.fixture";
 import { HONEST } from "src/laws/HONEST.fixture";
 import { MOON } from "src/laws/MOON.fixture";
 import { createMemoryStore } from "src/mock/createMemoryStore";
 import { sleep } from "src/mock/internal/sleep";
-import type { Duration } from "src/types/Duration";
 import type { Failure } from "src/types/Failure";
 import { createBudget } from "src/utils/createBudget";
 import { expect, test } from "vitest";

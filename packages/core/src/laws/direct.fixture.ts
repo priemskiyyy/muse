@@ -1,5 +1,5 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { MOON } from "src/laws/MOON.fixture";
-import type { Duration } from "src/types/Duration";
 import type { Failure } from "src/types/Failure";
 import type { MockModel } from "src/types/MockModel";
 

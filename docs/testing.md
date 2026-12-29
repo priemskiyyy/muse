@@ -182,3 +182,4 @@ Some of them need a little help from you:
 
 - `testModel` and `testEmbedder` play a provider, so `create` builds your adapter on one that does what the scene says. `asked` gives every request as the provider got it, and a law looks whether the whole question is in there.
 - `testCosts` cannot wait for a week. `write` puts in a line of another day, with one `insert`.
+- `day` of a line has the type `Day`, such as `"2026-12-28"`. A database gives you any text, so check it before you hand it out, for example with `is.day` of [Noon](https://github.com/priemskiyyy/noon).

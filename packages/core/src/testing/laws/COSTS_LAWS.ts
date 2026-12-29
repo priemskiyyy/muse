@@ -3,6 +3,7 @@ import { isAlike } from "src/testing/internal/isAlike";
 import type { CostLine } from "src/types/CostLine";
 import type { Costs } from "src/types/Costs";
 import type { CostsSuite } from "src/types/CostsSuite";
+import { toDay } from "src/utils/internal/toDay";
 
 type Law = (world: {
   berlin: Costs;
@@ -16,8 +17,6 @@ const DAY = 24 * 60 * 60 * 1_000;
 type Sum = { attempts: number; micro: number; unknown: number };
 
 const ONE: Sum = { attempts: 1, micro: 300, unknown: 0 };
-
-const toDay = (time: number) => new Date(time).toISOString().slice(0, 10);
 
 /** What there is for one prompt, by its model. Midnight may come in the middle of a law, so there can be two days. */
 const readSums = async (costs: Costs, key: string) => {

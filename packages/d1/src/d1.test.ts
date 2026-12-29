@@ -97,6 +97,19 @@ test.each([
   ).rejects.toThrow(says);
 });
 
+test("a day that is none is noticed", async () => {
+  const statement: D1Statement = {
+    bind: () => statement,
+    all: async () => ({ results: [{ day: "28.12.2026" }] }),
+  };
+
+  const { costs } = d1({ db: { prepare: () => statement } });
+
+  await expect(costs.read({ days: 1 })).rejects.toThrow(
+    'D1 answered "28.12.2026" for "day", and that is no day.',
+  );
+});
+
 test("an answer that was kept after somebody looked is not asked again", async () => {
   const store = d1({ db });
   const berlin = { key: "late", input: "moon", lease: "berlin" };

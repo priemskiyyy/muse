@@ -1,3 +1,5 @@
+import type { Day } from "@priemskiyyy/noon";
+
 /**
  * What one prompt has cost with one model on one day.
  *
@@ -15,7 +17,7 @@
  */
 export type CostLine = {
   /** In UTC, by the clock of the store. */
-  day: string;
+  day: Day;
   prompt: string;
   model: string;
   attempts: number;

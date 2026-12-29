@@ -1,6 +1,6 @@
+import type { Duration } from "@priemskiyyy/noon";
 import type { Because } from "src/types/Because";
 import type { Cost } from "src/types/Cost";
-import type { Duration } from "src/types/Duration";
 
 /**
  * What an adapter says when its provider gave no answer.

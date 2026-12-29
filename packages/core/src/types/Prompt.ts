@@ -1,6 +1,6 @@
+import type { Duration } from "@priemskiyyy/noon";
 import type { Check } from "src/types/Check";
 import type { DescribedSchema } from "src/types/DescribedSchema";
-import type { Duration } from "src/types/Duration";
 import type { Fallible } from "src/types/Fallible";
 import type { NoTools } from "src/types/NoTools";
 import type { Part } from "src/types/Part";
