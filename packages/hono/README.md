@@ -2,7 +2,7 @@
 
 **The prompts of a [Muse](https://github.com/priemskiyyy/muse) as a route of Hono.** A page asks them with the client of the core, and knows every answer that can come.
 
-> This is the first version. [What was checked](https://github.com/priemskiyyy/muse/blob/main/docs/verification.md).
+> This is an early version. [What was checked](https://github.com/priemskiyyy/muse/blob/main/docs/verification.md).
 
 ```sh
 pnpm add @priemskiyyy/muse @priemskiyyy/muse-hono hono
