@@ -95,6 +95,23 @@ export const calmToo = tanstack({
 
 Leave `maxTokens` to Muse. It is a part of the worst price.
 
+## A stop with OpenRouter
+
+A stop ends your question at once. With `@tanstack/ai-openrouter` 1.4.1, the newest one on 29 December 2026, the request behind it can stay open. That happens when the answer has not begun and Node tidies up its memory: the adapter loses the stop then. Muse ends the request as soon as the answer begins, and what the model did until then may be on your bill.
+
+Give the adapter an `HTTPClient` from the SDK of OpenRouter (`pnpm add @openrouter/sdk`). It holds on to the stop:
+
+```ts
+import { HTTPClient } from "@openrouter/sdk";
+import { openRouterText } from "@tanstack/ai-openrouter";
+
+export const adapter = openRouterText("anthropic/claude-haiku-4.5", {
+  httpClient: new HTTPClient(),
+});
+```
+
+TanStack AI has [repaired that](https://github.com/TanStack/ai/pull/2694) already, and with that repair the adapter needs no `HTTPClient`.
+
 ## A limit that is really one
 
 Every provider has another name for `maxTokens`: `max_output_tokens`, `max_completion_tokens`, `num_predict`. An adapter of TanStack AI does not complain about a wrong one. It just does not send it, and the model writes as much as it likes. Muse knows the names for Anthropic, Bedrock, BytePlus, Cloudflare, Gemini, Grok, Groq, Mistral, Ollama, OpenAI and OpenRouter, and for everything that speaks like OpenAI. For another one, say it:
