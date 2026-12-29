@@ -614,6 +614,18 @@ export const mutants = [
     after: "",
   },
   {
+    name: "tanstack: the signal of a request is held by nobody",
+    file: `${tanstack}/openLine.ts`,
+    before: "follow([controller.signal, init?.signal])",
+    after: "follow([init?.signal])",
+  },
+  {
+    name: "tanstack: a client that tries again after the end asks once more",
+    file: `${tanstack}/openLine.ts`,
+    before: "signal?.aborted === true",
+    after: "signal === undefined",
+  },
+  {
     name: "tanstack: a stop waits for the provider",
     file: `${tanstack}/endWith.ts`,
     before: "Promise.race([cut, stopped])",

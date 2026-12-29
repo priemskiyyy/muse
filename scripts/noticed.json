@@ -94,6 +94,8 @@
   "tanstack: the client of the provider tries again": "|units| packages/tanstack/src/utils/tanstack.test.ts > anthropic: when the provider does \"too busy\", it says \"unavailable: too busy\", once and with the cost",
   "tanstack: the run does not hear a stop": "|units| packages/tanstack/src/utils/tanstack.test.ts > anthropic: a stop reaches the provider",
   "tanstack: every question leaves a listener": "|units| packages/tanstack/src/utils/tanstack.test.ts > nobody listens to the stop of a question that is over",
+  "tanstack: the signal of a request is held by nobody": "|units| packages/tanstack/src/utils/tanstack.test.ts > openrouter: a stop reaches the provider",
+  "tanstack: a client that tries again after the end asks once more": "|units| packages/tanstack/src/utils/openLine.test.ts > a client that has given up already asks nobody, and says why",
   "tanstack: a stop waits for the provider": "|units| packages/tanstack/src/utils/tanstack.test.ts > anthropic: a stop waits for nobody, and an answer that comes later ends at once",
   "tanstack: an answer goes on after a stop": "|units| packages/tanstack/src/utils/tanstack.test.ts > openrouter: a stop ends an answer that has begun, also when `fetch` does not hear of it",
   "tanstack: nobody hears when to come again": "|units| packages/tanstack/src/utils/limits.test.ts > anthropic asks once when it is too busy",

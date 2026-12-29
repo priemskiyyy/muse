@@ -7,6 +7,7 @@ import { ADAPTERS } from "src/utils/ADAPTERS.fixture";
 import { connect } from "src/utils/connect.fixture";
 import { CALLS, PROTOCOLS, SHY } from "src/utils/PROTOCOLS.fixture";
 import { tanstack } from "src/utils/tanstack";
+import { tidy } from "src/utils/tidy.fixture";
 import { expect, test, vi } from "vitest";
 import { z } from "zod";
 
@@ -70,8 +71,12 @@ for (const name of NAMES) {
       return {
         model: tanstack({ adapter, price }),
         asked: () => requests,
-        isStopped: () =>
-          requests.every(({ signal }) => signal?.aborted === true),
+        // Node does that by itself at any moment, and a stop must arrive all the same.
+        isStopped: () => {
+          tidy();
+
+          return requests.every(({ signal }) => signal?.aborted === true);
+        },
       };
     },
   });

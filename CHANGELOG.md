@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/muse-tanstack Unreleased
+
+- Fixed: with OpenRouter, a stop did not reach the request when Node had tidied up its memory in between.
+
 ## @priemskiyyy/muse 0.1.0 - 2026-12-29
 
 The first version.
