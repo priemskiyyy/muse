@@ -1,0 +1,57 @@
+# Changelog
+
+## @priemskiyyy/muse 0.1.0 - Unreleased
+
+The first version.
+
+- `prompt` and `Muse`: `ask`, `stream`, `embed`, `quote`, `budget`, `costs` and `diagnostics`. A `Muse` can have a budget of its own, for everything it asks.
+- `findRepeats`, for texts that say the same.
+- `tool`, for what a model may look up before it answers, with every step in the worst price.
+- `say`, `image` and `untrusted` for the parts of a question.
+- `createBudget`, and `priceTokens`, `toUnavailable` and `toTaken` for adapters.
+- `/mock`: `createMockModel`, `createMockEmbedder`, `createMemoryStore`, `createMemoryCosts` and `createMockClient`.
+- `/server`: `serve`, for every framework that knows `Request` and `Response`.
+- `/client`: `createClient`, for a page and for React Native.
+- `/testing`: `createPublicAnswers`, `createTestMuse`, `createAnswers`, `attack`, `stress`, `testModel`, `testEmbedder`, `testStore`, `testCosts` and `testBudget`.
+- `createTape`, `evaluate`, `compareEvaluations` and `guessLanguage`, also in `/testing`, for real answers.
+- A skill for coding agents, `ask-a-model`, inside the package.
+
+## @priemskiyyy/muse-ai 0.1.0 - Unreleased
+
+The first version: `ai({ model, price })` and `aiEmbedder({ model, price })`, for the AI SDK 7.
+
+## @priemskiyyy/muse-tanstack 0.1.0 - Unreleased
+
+The first version: `tanstack({ adapter, price, limit })`, for TanStack AI 1.16.
+
+## @priemskiyyy/muse-hono 0.1.0 - Unreleased
+
+The first version: `hono({ muse, open, budget, for })`, for Hono 5.
+
+## @priemskiyyy/muse-react 0.1.0 - Unreleased
+
+The first version: `MuseProvider`, `usePrompt` and `useMuse`, for React 19.
+
+## @priemskiyyy/muse-effect 0.1.0 - Unreleased
+
+The first version: `effect(muse)` and `model(languageModel, { price, limit })`, for Effect 4.2.
+
+## @priemskiyyy/muse-postgres 0.1.0 - Unreleased
+
+The first version: `postgres({ sql })` for postgres.js and Bun, `/pg`, `/drizzle`, `/kysely`, `/pglite`, and a `driver` for everything else.
+
+## @priemskiyyy/muse-d1 0.1.0 - Unreleased
+
+The first version: `d1({ db })`. It needs `@priemskiyyy/d1`, which is not released yet.
+
+## @priemskiyyy/muse-cli 0.1.0 - Unreleased
+
+The first version: the command `muse` with `ask`, `record`, `eval`, `attack`, `stress` and `cost`, and `config()` for its `muse.config.ts`.
+
+## @priemskiyyy/muse-devtools 0.1.0 - Unreleased
+
+The first version: `MuseDevtools`, also for React in `/react`, and `watch({ muse, allow })` in `/server`.
+
+## @priemskiyyy/muse-purse 0.1.0 - Unreleased
+
+The first version: `purse({ own, customer, price })` and `usd(dollars)`, for Purse 0.1.
