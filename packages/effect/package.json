@@ -1,0 +1,61 @@
+{
+  "name": "@priemskiyyy/muse-effect",
+  "version": "0.1.0",
+  "description": "Muse for Effect: every bad answer as a tag, an answer that grows as a Stream, and the models of Effect AI.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/muse.git",
+    "directory": "packages/effect"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/muse/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/muse",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/muse": ">=0.1.0 <0.2",
+    "effect": ">=4.2.0 <5"
+  },
+  "devDependencies": {
+    "@effect/ai-amazon-bedrock": "4.2.2",
+    "@effect/ai-anthropic": "4.2.2",
+    "@effect/ai-openai": "4.2.2",
+    "@effect/ai-openai-compat": "4.2.2",
+    "@effect/ai-openrouter": "4.2.2",
+    "@priemskiyyy/muse": "workspace:*",
+    "effect": "4.2.2"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "effect",
+    "effect-ts",
+    "stream",
+    "budget",
+    "typescript",
+    "muse"
+  ]
+}
