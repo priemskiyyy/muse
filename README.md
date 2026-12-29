@@ -69,7 +69,7 @@ text; // "It drifts away."
 | [`@priemskiyyy/muse-ai`](packages/ai)             | Models of the AI SDK, also the ones that make vectors                                        |
 | [`@priemskiyyy/muse-tanstack`](packages/tanstack) | Adapters of TanStack AI                                                                      |
 | [`@priemskiyyy/muse-postgres`](packages/postgres) | Kept answers in PostgreSQL, for postgres.js, Bun, pg, Drizzle, Kysely and PGlite             |
-| [`@priemskiyyy/muse-d1`](packages/d1)             | Kept answers in D1 of Cloudflare. Not published yet                                          |
+| [`@priemskiyyy/muse-d1`](packages/d1)             | Kept answers in D1 of Cloudflare                                                             |
 | [`@priemskiyyy/muse-purse`](packages/purse)       | Budgets that last, and customers who pay for good answers, with Purse                        |
 | [`@priemskiyyy/muse-cli`](packages/cli)           | The command `muse`: real answers for tests, evals, stress tests and costs                    |
 | [`@priemskiyyy/muse-devtools`](packages/devtools) | A panel in your page with every question, its models and its price                           |

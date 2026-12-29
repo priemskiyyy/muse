@@ -42,7 +42,7 @@ The first version: `postgres({ sql })` for postgres.js and Bun, `/pg`, `/drizzle
 
 ## @priemskiyyy/muse-d1 0.1.0 - Unreleased
 
-The first version: `d1({ db })`. It needs `@priemskiyyy/d1`, which is not released yet.
+The first version: `d1({ db })`, for `env.DB` of a Worker. It needs nothing beside Muse. Its tests run in `workerd`, the runtime of Cloudflare, and it has not been deployed yet.
 
 ## @priemskiyyy/muse-cli 0.1.0 - 2026-12-29
 
