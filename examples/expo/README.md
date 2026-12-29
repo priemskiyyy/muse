@@ -68,7 +68,7 @@ Do each of these with `story`, on an iPhone and on an Android phone.
    ```
 
    - Screen: the number stays as it is, and 45 seconds later it is `Nobody answers, again in 3s`. `Ask` works when the server is back.
-   - Server: nothing while it is frozen. Then the question ends at once.
+   - Server: nothing while it is frozen. Then the question ends at once with `the model was too slow`, because its 30 seconds are over.
    - Wrong: `Writing` for longer than a minute.
 
 ## What Muse promises for 5, 7 and 9
