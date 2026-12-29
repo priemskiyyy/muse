@@ -1,0 +1,56 @@
+{
+  "name": "@priemskiyyy/muse-hono",
+  "version": "0.1.0",
+  "description": "Lets strangers ask some of your Muse prompts through Hono, and tells them no price and no model.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/muse.git",
+    "directory": "packages/hono"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/muse/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/muse",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/muse": ">=0.1.0 <0.2",
+    "hono": ">=4.10.0 <6"
+  },
+  "devDependencies": {
+    "@hono/node-server": "2.2.0",
+    "@priemskiyyy/muse": "workspace:*",
+    "hono": "5.0.5"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "hono",
+    "sse",
+    "streaming",
+    "typescript",
+    "muse"
+  ]
+}
