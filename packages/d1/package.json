@@ -1,0 +1,58 @@
+{
+  "name": "@priemskiyyy/muse-d1",
+  "version": "0.1.0",
+  "description": "Kept answers of Muse in Cloudflare D1.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/muse.git",
+    "directory": "packages/d1"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/muse/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/muse",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/d1": ">=0.1.0 <1",
+    "@priemskiyyy/muse": ">=0.1.0 <0.2"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261217.1",
+    "@priemskiyyy/d1": "workspace:*",
+    "@priemskiyyy/muse": "workspace:*",
+    "miniflare": "5.20261217.1"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "cloudflare",
+    "d1",
+    "workers",
+    "idempotency",
+    "typescript",
+    "muse"
+  ]
+}
