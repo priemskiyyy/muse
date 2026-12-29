@@ -1,3 +1,4 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { createHistory } from "src/testing/internal/createHistory";
 import { createStage } from "src/testing/internal/createStage";
 import { describeMove } from "src/testing/internal/describeMove";
@@ -5,7 +6,6 @@ import { describeSilence } from "src/testing/internal/describeSilence";
 import { readGood } from "src/testing/internal/readGood";
 import { shorten } from "src/testing/internal/shorten";
 import { watch } from "src/testing/internal/watch";
-import type { Duration } from "src/types/Duration";
 import type { AnyMuse } from "src/types/internal/AnyMuse";
 import type { Move } from "src/types/internal/Move";
 import type { Models } from "src/types/Models";

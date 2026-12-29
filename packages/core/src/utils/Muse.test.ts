@@ -1,6 +1,6 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { like } from "src/laws/like.fixture";
 import { createMockModel } from "src/mock/createMockModel";
-import type { Duration } from "src/types/Duration";
 import type { Models } from "src/types/Models";
 import type { Price } from "src/types/Price";
 import { Muse } from "src/utils/Muse";

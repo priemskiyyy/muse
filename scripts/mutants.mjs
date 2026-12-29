@@ -1826,8 +1826,8 @@ export const mutants = [
   {
     name: `costs: a day more than you asked for`,
     file: `packages/core/src/mock/createMemoryCosts.ts`,
-    before: `toDay(days - 1)`,
-    after: `toDay(days)`,
+    before: `(days - 1) * DAY`,
+    after: `days * DAY`,
   },
   {
     name: `tape: whoever records pays for what is there`,
@@ -1873,6 +1873,18 @@ on conflict`,
     file: `packages/d1/src/utils/internal/createCosts.ts`,
     before: `micro = micro + excluded.micro`,
     after: `micro = excluded.micro`,
+  },
+  {
+    name: `d1: a day that is none is handed out`,
+    file: `packages/d1/src/utils/internal/readDay.ts`,
+    before: `if (!is.day(value)) {`,
+    after: `if (value === "") {`,
+  },
+  {
+    name: `postgres: a day that is none is handed out`,
+    file: `packages/postgres/src/utils/internal/readDay.ts`,
+    before: `if (!is.day(value)) {`,
+    after: `if (value === "") {`,
   },
   {
     name: `d1: a day more than you asked for`,

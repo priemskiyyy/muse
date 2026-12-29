@@ -105,10 +105,16 @@ const oneExport = {
   message: "One export per file, in a file with its name.",
 };
 
-/** What a package may import: itself, its peers, and Node for a command. */
-const listAllowed = ({ bin, peerDependencies = {} }) =>
+/** Its code goes along into whatever uses it, so no package asks for it. */
+const BUNDLED = "@priemskiyyy/noon";
+
+/** What a package may import: itself, its peers, what is bundled, and Node for a command. */
+const listAllowed = ({ bin, devDependencies = {}, peerDependencies = {} }) =>
   [
     "^src\\u002F",
+    ...(BUNDLED in devDependencies
+      ? [`^${BUNDLED.replaceAll("/", "\\u002F")}$`]
+      : []),
     ...(bin === undefined ? [] : ["^node:"]),
     ...Object.keys(peerDependencies).map(
       (name) => `^${name.replaceAll("/", "\\u002F")}(?:$|\\u002F)`,

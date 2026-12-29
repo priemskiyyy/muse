@@ -2,6 +2,8 @@
 
 ## @priemskiyyy/muse Unreleased
 
+- **Breaking for a `Costs` of your own:** `day` of a `CostLine` is a `Day`, such as `"2026-12-28"`, and no longer any text. So check what your database gave before you hand out a line. `muse-postgres` and `muse-d1` do that now.
+- `Day` and `Duration` come from `@priemskiyyy/muse` and are the ones of [Noon](https://github.com/priemskiyyy/noon). It is inside of the package, so you install nothing.
 - Fixed: a stream whose line died without closing stayed `writing` for ever, such as after a change of the network or with a server that hangs. The client gives up 45 seconds after the last sign of life now. The answer is `unavailable`, and the request ends. Every server of Muse sends such a sign every 15 seconds, also one with 0.1.0, so a slow answer is not cut. [What that does not cover](https://github.com/priemskiyyy/muse/blob/main/docs/web.md#the-client).
 
 ## @priemskiyyy/muse-devtools Unreleased

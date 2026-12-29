@@ -1,6 +1,6 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { createRandom } from "src/testing/internal/createRandom";
 import { FAILURES } from "src/mock/internal/FAILURES";
-import type { Duration } from "src/types/Duration";
 import type { Move } from "src/types/internal/Move";
 
 /** Longer than most functions ask, and short enough to try many. */

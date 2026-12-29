@@ -8,7 +8,7 @@ import type { Prepared } from "src/types/internal/Prepared";
 import type { PreparedTool } from "src/types/internal/PreparedTool";
 import type { PreparedTools } from "src/types/internal/PreparedTools";
 import { createShape } from "src/utils/internal/createShape";
-import { parseDuration } from "src/utils/internal/parseDuration";
+import { toTimer } from "src/utils/internal/toTimer";
 import { toLimit } from "src/utils/internal/toLimit";
 import { MuseError } from "src/utils/MuseError";
 
@@ -92,7 +92,7 @@ export const preparePrompt = (
     throw refuse(`has \`most: { usd: ${most.usd} }\`, and that is no amount.`);
   }
 
-  const patience = parseDuration(timeout);
+  const patience = toTimer(timeout);
 
   if (patience === null) {
     throw refuse(

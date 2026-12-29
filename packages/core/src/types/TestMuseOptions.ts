@@ -1,4 +1,4 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 import type { Budget } from "src/types/Budget";
 import type { Costs } from "src/types/Costs";
 import type { Store } from "src/types/Store";

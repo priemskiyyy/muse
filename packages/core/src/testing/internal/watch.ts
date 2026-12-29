@@ -1,6 +1,6 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { getMessage } from "src/testing/internal/getMessage";
-import type { Duration } from "src/types/Duration";
-import { parseDuration } from "src/utils/internal/parseDuration";
+import { toTimer } from "src/utils/internal/toTimer";
 
 type End<Result> =
   { result: Result; problem?: undefined } | { problem: string };
@@ -10,7 +10,7 @@ export const watch = async <Result>(
   run: () => Promise<Result> | Result,
   patience: Duration,
 ): Promise<End<Result>> => {
-  const longest = parseDuration(patience);
+  const longest = toTimer(patience);
 
   if (longest === null) {
     throw new RangeError(

@@ -30,7 +30,7 @@ export type { DeepPartial } from "src/types/DeepPartial";
 export type { DescribedSchema } from "src/types/DescribedSchema";
 export type { Diagnostic } from "src/types/Diagnostic";
 export type { Done } from "src/types/Done";
-export type { Duration } from "src/types/Duration";
+export type { Day, Duration } from "@priemskiyyy/noon";
 export type { Embed } from "src/types/Embed";
 export type { Embedded } from "src/types/Embedded";
 export type { Embedder } from "src/types/Embedder";

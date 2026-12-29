@@ -1,5 +1,6 @@
 import type { Costs } from "@priemskiyyy/muse";
 import type { connect } from "src/utils/internal/connect";
+import { readDay } from "src/utils/internal/readDay";
 import { readNumber } from "src/utils/internal/readNumber";
 import { readText } from "src/utils/internal/readText";
 
@@ -31,7 +32,7 @@ export const createCosts = (ask: Ask): Costs => ({
     const rows = await ask(READ, [`-${days} days`]);
 
     return rows.map((row) => ({
-      day: readText(row, "day"),
+      day: readDay(row, "day"),
       prompt: readText(row, "prompt"),
       model: readText(row, "model"),
       attempts: readNumber(row, "attempts"),

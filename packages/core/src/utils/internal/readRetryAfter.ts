@@ -1,4 +1,4 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 import { SOON } from "src/utils/internal/SOON";
 
 /** Nobody waits longer than that for a model, whatever it says. */
