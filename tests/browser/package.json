@@ -1,0 +1,22 @@
+{
+  "name": "muse-browser-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint:typescript": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.2.0",
+    "@priemskiyyy/muse": "workspace:*",
+    "@priemskiyyy/muse-devtools": "workspace:*",
+    "@priemskiyyy/muse-hono": "workspace:*",
+    "@priemskiyyy/muse-react": "workspace:*",
+    "hono": "5.0.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.2.7"
+  }
+}
