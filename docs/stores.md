@@ -38,6 +38,8 @@ Every call is one statement, so it needs no transaction, and a pool that gives e
 
 ## D1
 
+`@priemskiyyy/muse-d1` is not on npm yet. It waits for `@priemskiyyy/d1`, which nobody has published.
+
 ```ts
 import { Muse } from "@priemskiyyy/muse";
 import { d1 } from "@priemskiyyy/muse-d1";
