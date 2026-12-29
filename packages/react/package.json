@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/muse-react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "React hooks for Muse: an answer that grows on the screen, as a typed union, on the web and on phones.",
   "type": "module",
   "license": "MIT",
@@ -36,7 +36,7 @@
     "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
   },
   "peerDependencies": {
-    "@priemskiyyy/muse": ">=0.1.0 <0.2",
+    "@priemskiyyy/muse": ">=0.2.0 <0.3",
     "react": ">=19.2.0 <20"
   },
   "devDependencies": {
