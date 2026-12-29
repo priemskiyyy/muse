@@ -1,0 +1,20 @@
+{
+  "name": "muse-real-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint:typescript": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "4.0.129",
+    "@ai-sdk/openai": "4.0.145",
+    "@priemskiyyy/muse": "workspace:*",
+    "@priemskiyyy/muse-ai": "workspace:*",
+    "@priemskiyyy/muse-tanstack": "workspace:*",
+    "@tanstack/ai": "1.16.0",
+    "@tanstack/ai-anthropic": "1.4.2",
+    "@tanstack/ai-openai": "1.5.0",
+    "ai": "7.1.21",
+    "zod": "4.6.7"
+  }
+}
