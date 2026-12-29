@@ -295,7 +295,7 @@ export const work = async (
 
 **One `for` has one answer, and is paid once.** Only a good answer is kept. After any other one the next try asks again.
 
-- It needs a `store` to survive the process: `new Muse({ models, prompts, store })`, with `postgres` of `@priemskiyyy/muse-postgres`, or `d1` of `@priemskiyyy/muse-d1`. Without one it only joins questions that run right now in this process. `createMemoryStore()` of `/mock` is for tests.
+- It needs a `store` to survive the process: `new Muse({ models, prompts, store })`, with `postgres` of `@priemskiyyy/muse-postgres`, or `d1` of `@priemskiyyy/muse-d1`, which is not on npm yet. Without one it only joins questions that run right now in this process. `createMemoryStore()` of `/mock` is for tests.
 - Put in who it is for when it could be somebody: `fact:${user.id}:${request}`. The name of the prompt is in it already.
 - The same name with another input is a `MuseError`, and a queue would try that for ever. When the text of a job can change under the same id, put its version into the name: `fact:${id}:${version}`.
 - To test it, let the job fail after the answer, and run it again:
