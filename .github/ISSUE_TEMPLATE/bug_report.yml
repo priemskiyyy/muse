@@ -1,0 +1,25 @@
+name: Bug report
+description: An answer that should not have come, a cost that is wrong, or a question that hangs.
+labels: [bug]
+body:
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: What you called, what it answered, and what you expected. Leave out what is private, and every key.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: What do the diagnostics say?
+      description: The line of `muse.diagnostics.get()` that belongs to it. It has no text in it.
+      render: json
+  - type: textarea
+    id: environment
+    attributes:
+      label: Where?
+      description: The versions of Muse, of Node or the browser, and of the adapter and its SDK.
+    validations:
+      required: true
