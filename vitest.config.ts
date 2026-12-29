@@ -5,10 +5,8 @@ import { defineConfig } from "vitest/config";
 import type { Plugin, TestProjectConfiguration } from "vitest/config";
 
 const packages = fileURLToPath(new URL("packages", import.meta.url));
-const tools = fileURLToPath(new URL("tools", import.meta.url));
 
 const entries: { [specifier: string]: string } = {
-  "@priemskiyyy/d1": path.join(tools, "d1/src/index.ts"),
   "@priemskiyyy/muse": path.join(packages, "core/src/index.ts"),
   "@priemskiyyy/muse/client": path.join(packages, "core/src/client.ts"),
   "@priemskiyyy/muse/mock": path.join(packages, "core/src/mock.ts"),

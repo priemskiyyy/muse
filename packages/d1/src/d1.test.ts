@@ -1,9 +1,9 @@
-import type { D1Statement } from "@priemskiyyy/d1";
 import { createClient } from "@priemskiyyy/muse/client";
 import { testCosts, testStore } from "@priemskiyyy/muse/testing";
 import { d1 } from "src/d1";
 import type { createServers } from "src/testing/createServers.fixture";
 import { openWorkerd } from "src/testing/openWorkerd.fixture";
+import type { D1Statement } from "src/types/D1Statement";
 import { afterAll, expect, test } from "vitest";
 
 const { close, db, url } = await openWorkerd();
@@ -90,9 +90,7 @@ test.each([
     all: async () => ({ results: [row] }),
   };
 
-  const store = d1({
-    db: { prepare: () => statement, batch: async () => [] },
-  });
+  const store = d1({ db: { prepare: () => statement } });
 
   await expect(
     store.take({ key: "1", input: "1", lease: "1", lasts: 1 }),
@@ -111,7 +109,6 @@ test("an answer that was kept after somebody looked is not asked again", async (
   // It looked a moment before, when nothing was there.
   const late = d1({
     db: {
-      batch: () => Promise.reject(new Error("One statement is enough.")),
       prepare: (text: string) => {
         looks.push(text);
 

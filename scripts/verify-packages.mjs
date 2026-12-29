@@ -297,11 +297,10 @@ try {
     "--no-audit",
     "--no-fund",
     ...tarballs,
-    // Libraries of ours that npm does not have yet.
-    makeTarball(path.join(workspace, "tools/d1")).tarball,
     path.join(workspace, "vendor/priemskiyyy-purse.tgz"),
   ]);
   lend(["zod", "@types/node"], workspace);
+  lend(["miniflare"], path.join(workspace, "packages/d1"));
 
   for (const { directory, manifest } of packages) {
     // React has no types of its own.

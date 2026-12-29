@@ -62,17 +62,8 @@ const createCopy = (name) => {
     filter: (source) => !/\/(?:node_modules|dist)$/.test(source),
   });
 
-  cpSync(path.join(workspace, "tools/d1"), path.join(copy, "tools/d1"), {
-    recursive: true,
-    filter: (source) => !/\/(?:node_modules|dist)$/.test(source),
-  });
-
   // pnpm gives every package its own.
-  for (const place of [
-    ".",
-    "tools/d1",
-    ...packages.map(({ directory }) => directory),
-  ]) {
+  for (const place of [".", ...packages.map(({ directory }) => directory)]) {
     const installed = path.join(workspace, place, "node_modules");
 
     if (existsSync(installed)) {

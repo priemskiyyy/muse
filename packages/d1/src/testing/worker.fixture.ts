@@ -1,5 +1,5 @@
-import type { D1 } from "@priemskiyyy/d1";
 import { createServers } from "src/testing/createServers.fixture";
+import type { D1 } from "src/types/D1";
 
 /** The app as it stands on Cloudflare. */
 export const worker = {

@@ -1,9 +1,7 @@
 // The stores and the money of Purse. What a database does with the statements is tested in the packages. Here it is whether they are there.
 import assert from "node:assert/strict";
-import type { D1 } from "@priemskiyyy/d1";
 import { findRepeats, Muse, prompt } from "@priemskiyyy/muse";
 import type { LastingStore } from "@priemskiyyy/muse";
-import { d1, schema as d1Schema } from "@priemskiyyy/muse-d1";
 import { postgres, schema } from "@priemskiyyy/muse-postgres";
 import { drizzle } from "@priemskiyyy/muse-postgres/drizzle";
 import { kysely } from "@priemskiyyy/muse-postgres/kysely";
@@ -45,10 +43,8 @@ for (const store of stores) {
 
 assert.equal(asked.length, 6);
 assert.match(schema, /muse_answers/);
-assert.match(d1Schema, /muse_answers/);
 
 // They need a database to do more than exist.
-export const openStore = (db: D1) => d1({ db });
 export const others = [kysely, drizzle];
 
 const books = new Purse({

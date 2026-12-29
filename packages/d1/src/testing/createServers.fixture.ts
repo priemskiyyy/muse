@@ -1,8 +1,8 @@
-import type { D1 } from "@priemskiyyy/d1";
 import { Muse, prompt } from "@priemskiyyy/muse";
 import type { Model } from "@priemskiyyy/muse";
 import { serve } from "@priemskiyyy/muse/server";
 import { d1 } from "src/d1";
+import type { D1 } from "src/types/D1";
 import { z } from "zod";
 
 const COST = { usd: 0.0003, tokens: { in: 100, out: 50 } };
