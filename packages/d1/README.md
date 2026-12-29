@@ -2,10 +2,8 @@
 
 **Kept answers of [Muse](https://github.com/priemskiyyy/muse) in D1 of Cloudflare.** One `for` is paid once, in however many Workers.
 
-> Not published yet. It waits for `@priemskiyyy/d1`, which is not there either. [What was checked](https://github.com/priemskiyyy/muse/blob/main/docs/verification.md).
-
 ```sh
-pnpm add @priemskiyyy/muse @priemskiyyy/muse-d1 @priemskiyyy/d1
+pnpm add @priemskiyyy/muse @priemskiyyy/muse-d1
 ```
 
 ```ts

@@ -1,4 +1,4 @@
-import type { Row } from "@priemskiyyy/d1";
+import type { Row } from "src/types/Row";
 
 export const readText = (row: Row, column: string) => {
   const value = row[column];

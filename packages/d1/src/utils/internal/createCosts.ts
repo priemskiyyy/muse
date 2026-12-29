@@ -1,5 +1,5 @@
-import type { connect } from "@priemskiyyy/d1";
 import type { Costs } from "@priemskiyyy/muse";
+import type { connect } from "src/utils/internal/connect";
 import { readNumber } from "src/utils/internal/readNumber";
 import { readText } from "src/utils/internal/readText";
 
@@ -20,7 +20,7 @@ from muse_costs
 where day > date('now', ?1)
 order by day, prompt, model`;
 
-type Ask = ReturnType<typeof connect>["ask"];
+type Ask = ReturnType<typeof connect>;
 
 /** The day is the one of D1, so all Workers agree on it. */
 export const createCosts = (ask: Ask): Costs => ({

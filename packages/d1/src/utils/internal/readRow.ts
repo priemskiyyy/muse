@@ -1,5 +1,5 @@
-import type { Row } from "@priemskiyyy/d1";
 import type { StoreRow } from "@priemskiyyy/muse";
+import type { Row } from "src/types/Row";
 import { readNumber } from "src/utils/internal/readNumber";
 import { readText } from "src/utils/internal/readText";
 

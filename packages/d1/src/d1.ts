@@ -1,7 +1,7 @@
-import { connect } from "@priemskiyyy/d1";
-import type { D1 } from "@priemskiyyy/d1";
 import { toTaken } from "@priemskiyyy/muse";
 import type { LastingStore } from "@priemskiyyy/muse";
+import type { D1 } from "src/types/D1";
+import { connect } from "src/utils/internal/connect";
 import { createCosts } from "src/utils/internal/createCosts";
 import { readRow } from "src/utils/internal/readRow";
 
@@ -48,7 +48,7 @@ returning 1 as gone`;
  * ```
  */
 export const d1 = ({ db }: { db: D1 }): LastingStore => {
-  const { ask } = connect(db);
+  const ask = connect(db);
 
   return {
     costs: createCosts(ask),
