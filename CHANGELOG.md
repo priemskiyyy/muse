@@ -1,5 +1,13 @@
 # Changelog
 
+## @priemskiyyy/muse Unreleased
+
+- Fixed: a stream whose line died without closing stayed `writing` for ever, such as after a change of the network or with a server that hangs. The client gives up 45 seconds after the last sign of life now. The answer is `unavailable`, and the request ends. Every server of Muse sends such a sign every 15 seconds, also one with 0.1.0, so a slow answer is not cut. [What that does not cover](https://github.com/priemskiyyy/muse/blob/main/docs/web.md#the-client).
+
+## @priemskiyyy/muse-devtools Unreleased
+
+- Fixed: the panel said `connected` for as long as such a line was open. It opens a new one after 45 seconds without a sign of life now. The panel and `watch` belong together there, so update both.
+
 ## @priemskiyyy/muse-tanstack Unreleased
 
 - Fixed: with OpenRouter, a stop that comes before the answer begins reaches the request also when Node has tidied up its memory in between. The adapter needs [an `HTTPClient`](https://github.com/priemskiyyy/muse/blob/main/docs/models.md#a-stop-with-openrouter) for that. Without one, the request still stays open until the answer begins.
