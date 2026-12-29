@@ -1,0 +1,57 @@
+{
+  "name": "@priemskiyyy/muse-ai",
+  "version": "0.1.0",
+  "description": "Models of the AI SDK for Muse, asked once and with the price that you give.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/muse.git",
+    "directory": "packages/ai"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/muse/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/muse",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/muse": ">=0.1.0 <0.2",
+    "ai": ">=7.0.0 <8"
+  },
+  "devDependencies": {
+    "@ai-sdk/anthropic": "4.0.129",
+    "@ai-sdk/openai": "4.0.145",
+    "@ai-sdk/provider": "4.0.43",
+    "@priemskiyyy/muse": "workspace:*",
+    "ai": "7.1.21"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "ai-sdk",
+    "structured-output",
+    "typescript",
+    "muse"
+  ]
+}
