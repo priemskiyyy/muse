@@ -2,7 +2,7 @@
 
 **The command of [Muse](https://github.com/priemskiyyy/muse).** It asks one prompt from a terminal, keeps real answers for your tests, and says whether a prompt is still good and what it has cost.
 
-> Not published yet. [What was checked](https://github.com/priemskiyyy/muse/blob/main/docs/verification.md).
+> This is the first version. [What was checked](https://github.com/priemskiyyy/muse/blob/main/docs/verification.md).
 
 ```sh
 pnpm add -D @priemskiyyy/muse @priemskiyyy/muse-cli

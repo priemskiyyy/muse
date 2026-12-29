@@ -7,7 +7,7 @@ description: "One typed question to a model, with a checked answer, a second mod
 
 **One typed question to a model, with a checked answer, a second model and a limit for the money.** You write the question once, with a schema for what goes in and one for what comes out. Muse asks, checks, asks the next model when the first one could not, and tells you what came of it. It never throws because of a model.
 
-> Not published yet, and nobody has asked a real model through it. [What was checked](./verification.md).
+> This is the first version, and nobody has asked a real model through it yet. [What was checked](./verification.md).
 
 ```ts
 import { match } from "ts-pattern";

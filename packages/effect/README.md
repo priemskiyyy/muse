@@ -2,7 +2,7 @@
 
 **[Muse](https://github.com/priemskiyyy/muse) for Effect.** Prompts as effects and streams with tagged errors, and a model that is configured in Effect AI.
 
-> Not published yet, and nobody has asked a real model through it. [What was checked](https://github.com/priemskiyyy/muse/blob/main/docs/verification.md).
+> This is the first version, and nobody has asked a real model through it yet. [What was checked](https://github.com/priemskiyyy/muse/blob/main/docs/verification.md).
 
 ```sh
 pnpm add @priemskiyyy/muse @priemskiyyy/muse-effect effect

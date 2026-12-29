@@ -2,7 +2,7 @@
 
 **One typed question to a model, with a checked answer, a second model and a limit for the money.**
 
-> Not published yet, and nobody has asked a real model through it. [What was checked, and what was not](docs/verification.md).
+> This is the first version, and nobody has asked a real model through it yet. [What was checked, and what was not](docs/verification.md).
 
 A model answers with text. It is busy, it refuses, it stops in the middle, it forgets a field, and it sends a bill for all of that. Most code around a model handles two of these and finds the others in production. Muse gives every one of them a name and a type, asks the next model when that helps, and looks at the money **before** it asks.
 
@@ -69,7 +69,7 @@ text; // "It drifts away."
 | [`@priemskiyyy/muse-ai`](packages/ai)             | Models of the AI SDK, also the ones that make vectors                                        |
 | [`@priemskiyyy/muse-tanstack`](packages/tanstack) | Adapters of TanStack AI                                                                      |
 | [`@priemskiyyy/muse-postgres`](packages/postgres) | Kept answers in PostgreSQL, for postgres.js, Bun, pg, Drizzle, Kysely and PGlite             |
-| [`@priemskiyyy/muse-d1`](packages/d1)             | Kept answers in D1 of Cloudflare                                                             |
+| [`@priemskiyyy/muse-d1`](packages/d1)             | Kept answers in D1 of Cloudflare. Not published yet                                          |
 | [`@priemskiyyy/muse-purse`](packages/purse)       | Budgets that last, and customers who pay for good answers, with Purse                        |
 | [`@priemskiyyy/muse-cli`](packages/cli)           | The command `muse`: real answers for tests, evals, stress tests and costs                    |
 | [`@priemskiyyy/muse-devtools`](packages/devtools) | A panel in your page with every question, its models and its price                           |

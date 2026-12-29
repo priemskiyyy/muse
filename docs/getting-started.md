@@ -5,8 +5,6 @@ description: "From nothing to a checked answer: a prompt, two models, a limit fo
 
 # Getting started
 
-> Not published yet. Once it is:
-
 ```sh
 pnpm add @priemskiyyy/muse zod
 ```

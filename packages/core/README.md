@@ -2,7 +2,7 @@
 
 **One typed question to a model, with a checked answer, a second model and a limit for the money.** It depends on nothing.
 
-> Not published yet, and nobody has asked a real model through it. [What was checked](https://github.com/priemskiyyy/muse/blob/main/docs/verification.md).
+> This is the first version, and nobody has asked a real model through it yet. [What was checked](https://github.com/priemskiyyy/muse/blob/main/docs/verification.md).
 
 ```ts
 import { z } from "zod";

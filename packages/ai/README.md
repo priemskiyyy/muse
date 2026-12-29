@@ -2,7 +2,7 @@
 
 **A model of the AI SDK for [Muse](https://github.com/priemskiyyy/muse).** Any provider that the SDK knows.
 
-> Not published yet, and nobody has asked a real model through it. [What was checked](https://github.com/priemskiyyy/muse/blob/main/docs/verification.md).
+> This is the first version, and nobody has asked a real model through it yet. [What was checked](https://github.com/priemskiyyy/muse/blob/main/docs/verification.md).
 
 ```sh
 pnpm add @priemskiyyy/muse @priemskiyyy/muse-ai ai @ai-sdk/openai
