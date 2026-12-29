@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/muse",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "One typed question to a model, with a checked answer, a second model and a limit for the money.",
   "type": "module",
   "license": "MIT",

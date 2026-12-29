@@ -1,19 +1,51 @@
 # Changelog
 
-## @priemskiyyy/muse Unreleased
+## @priemskiyyy/muse 0.2.0 - 2026-12-30
 
 - **Breaking for a `Costs` of your own:** `day` of a `CostLine` is a `Day`, such as `"2026-12-28"`, and no longer any text. So check what your database gave before you hand out a line. `muse-postgres` and `muse-d1` do that now.
 - `Day` and `Duration` come from `@priemskiyyy/muse` and are the ones of [Noon](https://github.com/priemskiyyy/noon). It is inside of the package, so you install nothing.
 - A list with one duration in it, such as `timeout: ["2s"]`, is refused now. The types never took it, but JavaScript without them did, and it was read as `"2s"`.
 - Fixed: a stream whose line died without closing stayed `writing` for ever, such as after a change of the network or with a server that hangs. The client gives up 45 seconds after the last sign of life now. The answer is `unavailable`, and the request ends. Every server of Muse sends such a sign every 15 seconds, also one with 0.1.0, so a slow answer is not cut. [What that does not cover](https://github.com/priemskiyyy/muse/blob/main/docs/web.md#the-client).
 
-## @priemskiyyy/muse-devtools Unreleased
+## @priemskiyyy/muse-devtools 0.2.0 - 2026-12-30
 
 - Fixed: the panel said `connected` for as long as such a line was open. It opens a new one after 45 seconds without a sign of life now. The panel and `watch` belong together there, so update both.
 
-## @priemskiyyy/muse-tanstack Unreleased
+## @priemskiyyy/muse-tanstack 0.2.0 - 2026-12-30
 
 - Fixed: with OpenRouter, a stop that comes before the answer begins reaches the request also when Node has tidied up its memory in between. The adapter needs [an `HTTPClient`](https://github.com/priemskiyyy/muse/blob/main/docs/models.md#a-stop-with-openrouter) for that. Without one, the request still stays open until the answer begins.
+
+## @priemskiyyy/muse-d1 0.2.0 - 2026-12-30
+
+The first version: `d1({ db })`, for `env.DB` of a Worker. It needs nothing beside Muse. Its tests run in `workerd`, the runtime of Cloudflare, and it has not been deployed yet.
+
+## @priemskiyyy/muse-postgres 0.2.0 - 2026-12-30
+
+- A `day` that is none is an error where the costs are read, and says what the database gave.
+
+## @priemskiyyy/muse-ai 0.2.0 - 2026-12-30
+
+No code changed. It asks for Muse 0.2.
+
+## @priemskiyyy/muse-hono 0.2.0 - 2026-12-30
+
+No code changed. It asks for Muse 0.2.
+
+## @priemskiyyy/muse-react 0.2.0 - 2026-12-30
+
+No code changed. It asks for Muse 0.2.
+
+## @priemskiyyy/muse-effect 0.2.0 - 2026-12-30
+
+No code changed. It asks for Muse 0.2.
+
+## @priemskiyyy/muse-cli 0.2.0 - 2026-12-30
+
+No code changed. It asks for Muse 0.2.
+
+## @priemskiyyy/muse-purse 0.2.0 - 2026-12-30
+
+No code changed. It asks for Muse 0.2.
 
 ## @priemskiyyy/muse 0.1.0 - 2026-12-29
 
@@ -54,10 +86,6 @@ The first version: `effect(muse)` and `model(languageModel, { price, limit })`, 
 ## @priemskiyyy/muse-postgres 0.1.0 - 2026-12-29
 
 The first version: `postgres({ sql })` for postgres.js and Bun, `/pg`, `/drizzle`, `/kysely`, `/pglite`, and a `driver` for everything else.
-
-## @priemskiyyy/muse-d1 0.1.0 - Unreleased
-
-The first version: `d1({ db })`, for `env.DB` of a Worker. It needs nothing beside Muse. Its tests run in `workerd`, the runtime of Cloudflare, and it has not been deployed yet.
 
 ## @priemskiyyy/muse-cli 0.1.0 - 2026-12-29
 
