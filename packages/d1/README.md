@@ -2,6 +2,8 @@
 
 **Kept answers of [Muse](https://github.com/priemskiyyy/muse) in D1 of Cloudflare.** One `for` is paid once, in however many Workers.
 
+> This is an early version, and nobody has deployed it to Cloudflare yet. Its tests run in `workerd`, the runtime of Cloudflare. [What was checked](https://github.com/priemskiyyy/muse/blob/main/docs/verification.md).
+
 ```sh
 pnpm add @priemskiyyy/muse @priemskiyyy/muse-d1
 ```

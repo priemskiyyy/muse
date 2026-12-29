@@ -2,11 +2,9 @@
 
 **One typed question to a model, with a checked answer, a second model and a limit for the money.**
 
-> This is the first version, and nobody has asked a real model through it yet. [What was checked, and what was not](docs/verification.md).
+> This is an early version, and nobody has asked a real model through it yet. [What was checked, and what was not](docs/verification.md).
 
 A model answers with text. It is busy, it refuses, it stops in the middle, it forgets a field, and it sends a bill for all of that. Most code around a model handles two of these and finds the others in production. Muse gives every one of them a name and a type, asks the next model when that helps, and looks at the money **before** it asks.
-
-Once it is published:
 
 ```sh
 pnpm add @priemskiyyy/muse zod

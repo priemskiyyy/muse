@@ -7,6 +7,18 @@ description: "How to connect a model of the AI SDK or of TanStack AI, and what e
 
 Muse writes no adapter for OpenAI, Anthropic or OpenRouter. The AI SDK and TanStack AI have those, for dozens of providers, and Muse asks through them. Take the one that you have. You can also take both: the first model through one, and the second through the other.
 
+**No adapter has asked a real model yet.** The packages of the providers are the real ones in our tests, and what they get back is played:
+
+| Through     | Every kind of answer was played                                 | Only the question was looked at, and at most a few answers |
+| ----------- | --------------------------------------------------------------- | ---------------------------------------------------------- |
+| AI SDK      | Anthropic, OpenAI                                               |                                                            |
+| TanStack AI | Anthropic, Gemini, Grok, OpenAI, OpenRouter                     | Bedrock, BytePlus, Cloudflare, Groq, Mistral, Ollama       |
+| Effect AI   | Anthropic, OpenAI, OpenRouter, and what speaks like OpenAI does |                                                            |
+
+Nobody has tried any other provider. The Converse API of Bedrock is one of those, and Bedrock in Effect AI only compiles.
+
+So ask yours once before you count on it. [One command](./verification.md#a-real-model) does that for OpenAI and Anthropic, with the AI SDK and with TanStack AI.
+
 ```ts
 import { openai } from "@ai-sdk/openai";
 import { Muse } from "@priemskiyyy/muse";
