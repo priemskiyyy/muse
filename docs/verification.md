@@ -60,7 +60,28 @@ A test cuts the line after every single byte, also in the middle of a letter. No
 
 Law 7 is new here: Hono, the client and Effect give the same verdict as `muse.ask` to everything that `attack` does.
 
-**Nobody has seen it on a phone.** The types of `fetch` from Expo 58 fit, and the core uses nothing that React Native lacks. That is not the same as having run it.
+A line that is open and silent is played with a clock that the test moves. After three signs of life that did not come it is `unavailable`, and a slow one is not cut.
+
+## Two phones
+
+On 29 December 2026 [the example with Expo](https://github.com/priemskiyyy/muse/tree/main/examples/expo) ran on an iPhone 12 Pro with iOS 18.3 and on a Samsung Galaxy A14 with Android 15. Both were release builds with Hermes and `expo/fetch`, and the server beside the example played the model. A script pressed the buttons, and no person did. The build for the iPhone had another identifier, because of its signature.
+
+| What was done                       | What both phones showed, if nothing else is said                                                                                                                                                |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Asked                               | It grew in 101 steps from 0 to 476 characters, with less than half a second between two of them, and then it was `done`                                                                         |
+| Stopped                             | `stopped` 5 ms after the tap. The server heard it in the same tenth of a second, and wrote no more                                                                                              |
+| Asked again while it wrote          | Back to 0, no word of the first story after that, and `done` with 476. The server had stopped the first one. The iPhone once waited 1.8 seconds between two steps                               |
+| Left the screen                     | The server stopped at once, and nothing was `writing` after the tap                                                                                                                             |
+| 5 seconds in the background         | The Galaxy went on writing there and ended with 476. The iPhone had closed the line within half a second, and was `unavailable` when it was back                                                |
+| 40 seconds in the background        | `unavailable`. The Galaxy had closed the line after 6 seconds                                                                                                                                   |
+| Ended the app while it wrote        | The server stopped. Opened again, the app was `idle`                                                                                                                                            |
+| Wi-Fi off, only on the Galaxy       | `unavailable` after 0.3 seconds, also when the network was back. Asked again, it worked                                                                                                         |
+| Ended the server while it wrote     | `unavailable` at once, the same without the server, and a new story when it was back                                                                                                            |
+| Froze the server, so nothing closes | With 0.1.0 it was still `writing` after 95 seconds, and nothing would have ended that. The client gives up after 45 seconds since then. That end was only seen in tests, and not on a phone yet |
+
+An answer that was not whole was never `done`.
+
+Nobody has tried a phone that is locked, an iPad, another version of iOS or Android, a change from Wi-Fi to mobile data, or a real model behind it.
 
 ## The command
 

@@ -413,6 +413,8 @@ export const Fact = () => {
 - `partial` is not checked. It is `null` at the beginning, and every field may be missing or half there. Show it, and never act on it. `data` is checked.
 - `stop` stops the model on the server. So does leaving the page, and a new question. Do not write an `AbortController`. `reset` goes back to `idle`.
 - A page hears no `because` and no price, only the `status`. Whatever else your server says is `unavailable` with a `code`, which is a text such as `"401"`. So a person who is logged out would read "Try again in 3s". Look at it where every request goes through: `createClient({ url, fetch: async (url, options) => { … } })` with your own `fetch`, and send them to the login on a 401.
+- A stream whose line dies without closing is `unavailable` 45 seconds after its last sign of life. `ask` waits for as long as `fetch` does, so give it a `signal` where that is too long.
+- With Expo, `createClient` needs the `fetch` of `expo/fetch`, or nothing grows. When the app goes to the background, the phone may close the line, and the answer is `unavailable`. Show a button that asks again.
 
 ```tsx
 // src/Fact.test.tsx

@@ -2,7 +2,7 @@
 
 One screen that asks for a story and shows it while it grows, and a second one to leave the first. The model is played by [a small server](../server/src/server.ts) on your computer, so it needs no key and costs nothing.
 
-**Nobody has run it on a phone yet.**
+It ran on an iPhone 12 Pro and on a Galaxy A14, and [this is what was seen](../../docs/verification.md#two-phones).
 
 ```sh
 pnpm install
@@ -60,13 +60,23 @@ Do each of these with `story`, on an iPhone and on an Android phone.
    - Screen: `Nobody answers, again in 3s` at once, the same after the second tap, and a new story after the third.
    - Server: the log ends in the middle.
 
-## What Muse promises for 5 and 7
+9. **The server hangs.** Freeze it while it writes, and let it go on after a minute:
 
-**When a line breaks, the answer is `unavailable`** with a time to come again. The client never throws, and never says `done` for an answer that is not whole. That is in [the documentation](../../docs/web.md#the-client), and it counts for every line that breaks, also in the background and without a network.
+   ```sh
+   kill -STOP $(lsof -ti tcp:3334 -s tcp:listen)
+   kill -CONT $(lsof -ti tcp:3334 -s tcp:listen)
+   ```
+
+   - Screen: the number stays as it is, and 45 seconds later it is `Nobody answers, again in 3s`. `Ask` works when the server is back.
+   - Server: nothing while it is frozen. Then the question ends at once.
+   - Wrong: `Writing` for longer than a minute.
+
+## What Muse promises for 5, 7 and 9
+
+**When a line breaks, the answer is `unavailable`** with a time to come again. The client never throws, and never says `done` for an answer that is not whole. That is in [the documentation](../../docs/web.md#the-client), and it counts for every line that breaks, also in the background and without a network. A line that dies and stays open breaks 45 seconds after the last sign of life. A phone may stop that clock while the app is in the background.
 
 Everything else is up to the phone, and Muse promises nothing there:
 
 - **The background.** Muse does not know that the app is there. It neither stops the model nor holds the line. How long the app may still read, and whether the line survives, is what the phone decides.
-- **A line that dies in silence.** The client has no clock of its own. It hears that a line is broken when `fetch` says so, and until then it is `writing`. The server sends a sign of life every 15 seconds while the model is silent, and the client does not look for it.
 - **The rest of an answer.** Nothing goes on where it broke. Whoever asks again gets a new answer, and pays for it.
 - **The model.** The server stops it when it hears that the line is closed. A phone that loses its network may not say that, and then the answer is written to its end and paid.
