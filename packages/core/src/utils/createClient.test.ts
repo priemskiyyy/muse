@@ -3,8 +3,11 @@ import { MOON } from "src/laws/MOON.fixture";
 import type { ClientFetch } from "src/types/ClientFetch";
 import type { Served } from "src/types/Served";
 import { createClient } from "src/utils/createClient";
+import { Muse } from "src/utils/Muse";
+import { prompt } from "src/utils/prompt";
 import { serve } from "src/utils/serve";
-import { expect, test, vi } from "vitest";
+import { expect, onTestFinished, test, vi } from "vitest";
+import { z } from "zod";
 
 type Fact = Served<
   Pick<ReturnType<typeof createWorld>["muse"]["prompts"], "fact">,
@@ -335,4 +338,195 @@ test.each([
     again: { in: "3s" },
     code: `${code}`,
   });
+});
+
+const BEAT = ": still here\n\n";
+
+/** A line that says what the test says, with a `fetch` that listens to its signal, as a real one does, or that does not. */
+const openLine = ({ isDeaf = false } = {}) => {
+  vi.useFakeTimers();
+  onTestFinished(() => {
+    vi.useRealTimers();
+  });
+
+  const encoder = new TextEncoder();
+  const signals: AbortSignal[] = [];
+
+  let line: ReadableStreamDefaultController<Uint8Array> | null = null;
+
+  const { stream } = connect(async (_, { signal }) => {
+    signals.push(signal);
+
+    const body = new ReadableStream<Uint8Array>({
+      start: (controller) => {
+        line = controller;
+
+        if (!isDeaf) {
+          signal.addEventListener("abort", () => {
+            controller.error(new DOMException("Aborted", "AbortError"));
+          });
+        }
+      },
+    });
+
+    return new Response(body, { headers: EVENTS });
+  });
+
+  return {
+    run: stream.fact(TOPIC),
+    signals,
+    say: async (text: string) => {
+      line?.enqueue(encoder.encode(text));
+      await vi.advanceTimersByTimeAsync(0);
+    },
+  };
+};
+
+test("a line that is open and silent for three beats is lost, and the server hears that nobody waits", async () => {
+  const { run, say, signals } = openLine();
+
+  await say(BEAT);
+  await vi.advanceTimersByTimeAsync(44_999);
+  expect(run.get()).toMatchObject({ status: "writing" });
+  expect(signals).toMatchObject([{ aborted: false }]);
+
+  await vi.advanceTimersByTimeAsync(1);
+  expect(run.get()).toEqual({ status: "unavailable", again: { in: "3s" } });
+  expect(await run.answer).toBe(run.get());
+  expect(signals).toMatchObject([{ aborted: true }]);
+});
+
+test("a line that has said nothing since it was opened is lost, too", async () => {
+  const { run } = openLine();
+
+  await vi.advanceTimersByTimeAsync(45_000);
+  expect(run.get()).toMatchObject({ status: "unavailable" });
+});
+
+test("a model that thinks for two minutes is waited for, because the server says that it is still there", async () => {
+  vi.useFakeTimers();
+  onTestFinished(() => {
+    vi.useRealTimers();
+  });
+
+  const muse = new Muse({
+    models: {
+      thinker: {
+        price: null,
+        ask: () =>
+          new Promise((resolve) => {
+            setTimeout(() => {
+              resolve({
+                status: "said",
+                value: MOON,
+                cost: { usd: null, tokens: null },
+              });
+            }, 120_000);
+          }),
+      },
+    },
+    prompts: {
+      fact: prompt({
+        input: z.object({ topic: z.string() }),
+        output: z.object({ title: z.string(), text: z.string() }),
+        models: ["thinker"],
+        maxTokens: 100,
+        timeout: "3m",
+        write: ({ topic }) => topic,
+      }),
+    },
+  });
+
+  const server = serve({ muse, open: ["fact"] });
+
+  const { stream } = createClient<typeof server>({
+    url: "https://app.test/muse",
+    fetch: (url, options) =>
+      server.respond(new Request(url, options), { prompt: "fact" }),
+  });
+
+  const run = stream.fact(TOPIC);
+
+  await vi.advanceTimersByTimeAsync(119_000);
+  expect(run.get()).toMatchObject({ status: "writing" });
+  await vi.advanceTimersByTimeAsync(1_000);
+  expect(await run.answer).toEqual({ status: "done", data: MOON });
+});
+
+test("a line that is slow is not lost, whatever it says", async () => {
+  const { run, say } = openLine();
+
+  // One letter at a time, and that is no event yet.
+  for (const letter of `${BEAT}data: `) {
+    await vi.advanceTimersByTimeAsync(44_999);
+    await say(letter);
+  }
+
+  expect(run.get()).toMatchObject({ status: "writing" });
+  await say(`${JSON.stringify({ status: "done", data: MOON })}\n\n`);
+  expect(run.get()).toEqual({ status: "done", data: MOON });
+});
+
+test("a phone that has slept reads what waited for it, although a timer was over before", async () => {
+  const { run, say } = openLine();
+
+  await say(BEAT);
+  // However long it slept, one timer fires, and only the next one is new.
+  vi.advanceTimersToNextTimer();
+  vi.advanceTimersToNextTimer();
+  await say(`data: ${JSON.stringify({ status: "done", data: MOON })}\n\n`);
+
+  expect(run.get()).toEqual({ status: "done", data: MOON });
+});
+
+test.each([{ isDeaf: false }, { isDeaf: true }])(
+  "nobody counts after the end, also with a `fetch` that is deaf: $isDeaf",
+  async (how) => {
+    const stopped = openLine(how);
+
+    await stopped.say(BEAT);
+    expect(vi.getTimerCount()).toBe(1);
+    stopped.run.stop();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(vi.getTimerCount()).toBe(0);
+
+    const done = openLine(how);
+
+    await done.say(`data: ${JSON.stringify({ status: "refused" })}\n\n`);
+    expect(done.run.get()).toEqual({ status: "refused" });
+    expect(vi.getTimerCount()).toBe(0);
+  },
+);
+
+test("what a deaf line still says after a stop counts for nobody", async () => {
+  const { run, say } = openLine({ isDeaf: true });
+
+  await say(BEAT);
+  run.stop();
+  await say(BEAT);
+
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+test("a question without a stream waits for as long as it takes", async () => {
+  vi.useFakeTimers();
+  onTestFinished(() => {
+    vi.useRealTimers();
+  });
+
+  let answer = (_: Response) => {};
+
+  const { ask } = connect(
+    () =>
+      new Promise((resolve) => {
+        answer = resolve;
+      }),
+  );
+
+  const asked = ask.fact(TOPIC);
+
+  await vi.advanceTimersByTimeAsync(600_000);
+  answer(Response.json({ status: "refused" }));
+
+  expect(await asked).toEqual({ status: "refused" });
 });

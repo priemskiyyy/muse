@@ -10,13 +10,13 @@ export const sizes = {
   },
   "the client": {
     code: 'export { createClient } from "@priemskiyyy/muse/client";',
-    limit: 1_700,
+    limit: 1_800,
   },
   "the client with React": {
     code: [
       'export { createClient } from "@priemskiyyy/muse/client";',
       'export { MuseProvider, useMuse, usePrompt } from "@priemskiyyy/muse-react";',
     ].join("\n"),
-    limit: 2_200,
+    limit: 2_300,
   },
 };
