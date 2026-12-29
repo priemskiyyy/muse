@@ -111,7 +111,7 @@ test("a silent line says that it is there, and whoever leaves is forgotten", asy
   const next = read();
 
   await vi.advanceTimersByTimeAsync(15_000);
-  expect(await next).toBe(": still here\n\n");
+  expect(await next).toBe("event: beat\ndata: still here\n\n");
 
   await leave();
   expect(count()).toBe(0);

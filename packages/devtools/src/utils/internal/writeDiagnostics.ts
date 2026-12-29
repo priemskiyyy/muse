@@ -1,7 +1,5 @@
 import type { Watched } from "src/types/internal/Watched";
-
-/** Some proxies close a line that is silent for half a minute. */
-const BEAT = 15_000;
+import { BEAT } from "src/utils/internal/BEAT";
 
 /**
  * All that is remembered, again after every question. That is some kilobytes, and nobody has to know which ones the other side has already: also not after a line that broke.
@@ -45,7 +43,9 @@ export const writeDiagnostics = (
           controller.close();
         } else if (controller.desiredSize === 1) {
           // Only when the last one was read.
-          controller.enqueue(encoder.encode(": still here\n\n"));
+          controller.enqueue(
+            encoder.encode("event: beat\ndata: still here\n\n"),
+          );
         }
       };
 
