@@ -2,11 +2,11 @@
 
 All packages have the same version. Each one has its own tag, such as `muse-v0.1.0`. A GitHub release with that tag starts `publish.yml`: it checks the version, runs every check, waits for you, and publishes the file that was checked. Nothing else publishes.
 
-`muse` comes first, because all the others need it.
+`muse` comes first, because all the others need it. `muse-d1` waits for `@priemskiyyy/d1`, so leave it out until that one is on npm.
 
 ## Before a release
 
-1. Ask one real model through every adapter, once, and once with something that it refuses. Say before what it may cost at most, and put what came back into [What was checked](docs/verification.md).
+1. Ask one real model through every adapter, once, and once with something that it refuses. Say before what it may cost at most, and put what came back into [What was checked](docs/verification.md). 0.1.0 went out before anybody had done it.
 2. Raise the version in every `package.json`, in the peer ranges and in the skill, and write the changelog. `pnpm verify:release` finds what does not fit.
 3. Put the date in the headings of `CHANGELOG.md`. A release with `Unreleased` stops.
 4. Run `pnpm check`. Merge.
