@@ -1,0 +1,13 @@
+src/contracts/devtools.contracts.tsx
+  it has to know where the questions are
+    TS2345 Argument of type '{}' is not assignable to parameter of type 'MuseDevtoolsOptions'.
+  there is one place for them, and not two
+    TS2345 Argument of type '{ muse: Muse<{ writer: Model; }, { fact: Prompt<z.ZodObject<{ topic: z.ZodString; }, z.core. ... ; }, z.core.$strip>, "writer", Tools>; }>; url: string; }' is not assignable to parameter of type 'MuseDevtoolsOptions'.
+      Type 'string' is not assignable to type 'undefined'.
+  a component needs one, too
+    TS2322 Type '{}' is not assignable to type 'IntrinsicAttributes & MuseDevtoolsOptions'.
+  nobody has said who may see your prices
+    TS2345 Argument of type '{ muse: Muse<{ writer: Model; }, { fact: Prompt<z.ZodObject<{ topic: z.ZodString; }, z.core. ... <{ text: z.ZodString; }, z.core.$strip>, "writer", Tools>; }>; }' is not assignable to parameter of type 'WatchOptions'.
+      Property 'allow' is missing in type '{ muse: Muse<{ writer: Model; }, { fact: Prompt<z.ZodObject<{ topic: z.Zo ... trip>, z.ZodObject<{ text: z.ZodString; }, z.core.$strip>, "writer", Tools>; }>; }' but required in type 'WatchOptions'.
+  an answer that is only nearly a yes is none
+    TS2322 Type 'string' is not assignable to type 'boolean | Promise<boolean>'.

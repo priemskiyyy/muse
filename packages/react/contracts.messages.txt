@@ -1,0 +1,12 @@
+src/contracts/react.contracts.tsx
+  A prompt that is not open.
+    TS2345 Argument of type '"shorter"' is not assignable to parameter of type '"fact" | "poem"'.
+  The input is the one of the prompt.
+    TS2353 Object literal may only specify known properties, and 'about' does not exist in type '{ topic: string; }'.
+  A person hears no price.
+    TS2339 Property 'cost' does not exist on type 'PromptState<"fact">'.
+  A server that keeps nothing has nothing that runs.
+    TS2367 This comparison appears to be unintentional because the types '"bad input" | "cut off" | "done" | "idle" | "invalid" | "refused" | "stopped" | "too expensive" | "unavailable" | "writing"' and '"running"' have no overlap.
+  A client without a prompt that the hooks know.
+    TS2322 Type 'Client<Served<Pick<Pick<{ fact: Prompt<ZodObject<{ topic: ZodString; }, $strip>, ZodObject<{ title: ZodS ... m: Prompt<ZodObject<{ topic: ZodString; }, $strip>, ZodString, "writer", Tools>; }, "fact" | "poem">, false, unknown>>'.
+      Property 'fact' is missing in type '{ poem: <Signal extends Options["signal"] = undefined>(input: { topic: str ... PublicAnswer<string, false> | (true extends ([Signal] extends [undefined] ? false : true) ? PublicStopped : never)>; }'.

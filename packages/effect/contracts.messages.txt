@@ -1,0 +1,14 @@
+src/contracts/effect.contracts.ts
+  A prompt that is not in the Muse.
+    TS2339 Property 'poem' does not exist on type '{ fact: EffectAsk<Prompt<ZodObject<{ topic: ZodString; }, $strip>, Zod ... Prompt<ZodString, ZodObject<{ text: ZodPipe<ZodString, ZodTransform<number, string>>; }, $strip>, "writer", Tools>>; }'.
+  The input is the one of the prompt.
+    TS2353 Object literal may only specify known properties, and 'about' does not exist in type '{ topic: string; }'.
+  `running` cannot come without `for`.
+    TS2345 Argument of type '"running"' is not assignable to parameter of type '"cut off" | "invalid" | "refused" | "too  ... efused" | "too expensive" | "unavailable", ...("cut off" | "invalid" | "refused" | "too expensive" | "unavailable")[]]'.
+  A stream keeps nothing.
+    TS2554 Expected 1 arguments, but got 2.
+  Without a limit nobody knows what a question costs at most.
+    TS2345 Argument of type '{ price: { in: number; out: number; }; }' is not assignable to parameter of type 'ModelOptions'.
+      Property 'limit' is missing in type '{ price: { in: number; out: number; }; }' but required in type 'ModelOptions'.
+  A limit that this provider does not know.
+    TS2561 Object literal may only specify known properties, but 'maxTokens' does not exist in type '{ readonly model?: s ... Messages?: boolean | undefined; readonly strictJsonSchema?: boolean | undefined; }'. Did you mean to write 'max_tokens'?

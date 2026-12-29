@@ -1,0 +1,15 @@
+src/contracts/ai.contracts.ts
+  Whoever does not know the price says so with `null`.
+    TS2345 Argument of type '{ model: LanguageModel; }' is not assignable to parameter of type 'AiOptions'.
+      Property 'price' is missing in type '{ model: LanguageModel; }' but required in type 'AiOptions'.
+  A price has both sides.
+    TS2741 Property 'out' is missing in type '{ in: number; }' but required in type 'Price'.
+  A setting belongs to the model, and not to Muse.
+    TS2353 Object literal may only specify known properties, and 'temperature' does not exist in type 'AiOptions'.
+  A name says nothing about how often it was asked.
+    TS2322 Type 'string' is not assignable to type 'EmbeddingModelV3 | EmbeddingModelV4'.
+  It writes nothing, so nobody pays for that.
+    TS2353 Object literal may only specify known properties, and 'out' does not exist in type 'Pick<Price, "in">'.
+  A model that writes is no model that makes vectors.
+    TS2322 Type 'LanguageModel' is not assignable to type 'EmbeddingModelV3 | EmbeddingModelV4'.
+      Type 'string' is not assignable to type 'EmbeddingModelV3 | EmbeddingModelV4'.

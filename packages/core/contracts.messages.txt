@@ -1,0 +1,184 @@
+src/contracts/embed.contracts.ts
+  a writer makes no vectors
+    TS2322 Type '"writer"' is not assignable to type '"large" | "small"'.
+  nobody would be asked
+    TS2322 Type '[]' is not assignable to type '["large" | "small", ...("large" | "small")[]]'.
+      Source has 0 element(s) but target requires 1.
+  somebody has to be asked
+    TS2554 Expected 2 arguments, but got 1.
+  one text is a list of one
+    TS2345 Argument of type 'string' is not assignable to parameter of type 'string[]'.
+  a misspelled limit is none
+    TS2353 Object literal may only specify known properties, and 'mots' does not exist in type 'Omit<EmbedOptions<"large" | "small">, "signal"> & { signal?: undefined; }'.
+  vectors are not kept
+    TS2353 Object literal may only specify known properties, and 'for' does not exist in type 'Omit<EmbedOptions<"large" | "small">, "signal"> & { signal?: undefined; }'.
+  nobody can stop it, so it is never stopped
+    TS2367 This comparison appears to be unintentional because the types '"done" | "too expensive" | "unavailable"' and '"stopped"' have no overlap.
+  no schema looks at a vector
+    TS2367 This comparison appears to be unintentional because the types '"done" | "too expensive" | "unavailable"' and '"invalid"' have no overlap.
+  two texts have two vectors, and no third one
+    TS2493 Tuple type '[number[], number[]]' of length '2' has no element at index '2'.
+  an embedder answers no prompt
+    TS2375 Type 'Prompt<ZodString, ZodString, "small", NoTools>' is not assignable to type 'AnyPrompt<"backup" | "writer">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Type '"small"' is not assignable to type '"backup" | "writer"'.
+  a test cannot tell a writer to be an embedder
+    TS2339 Property 'say' does not exist on type 'MockEmbedder'.
+  there is no embedder
+    TS2322 Type 'string' is not assignable to type 'never'.
+  an embedder writes nothing, so nobody has to say what that costs
+    TS2353 Object literal may only specify known properties, and 'out' does not exist in type 'Pick<Price, "in">'.
+  and it is no model
+    TS2741 Property 'ask' is missing in type 'Embedder' but required in type 'Model'.
+src/contracts/evals.contracts.ts
+  nobody has given a signal
+    TS2367 This comparison appears to be unintentional because the types '"cut off" | "done" | "invalid" | "refused" | "too expensive" | "unavailable"' and '"stopped"' have no overlap.
+  nobody knows then whether `days` does something
+    TS2345 Argument of type '{ name: string; test: TestAPI; open: () => Costs; }' is not assignable to parameter of type 'CostsSuite'.
+      Property 'write' is missing in type '{ name: string; test: TestAPI; open: () => Costs; }' but required in type 'CostsSuite'.
+  nobody has said how much it may cost
+    TS2345 Argument of type '{ muse: Muse<{ writer: Model; backup: Model; }, { fact: Prompt<ZodObject<{ topic: ZodString; ... dString, ZodObject<{ day: ZodPipe<ZodString, ZodTransform<number, string>>; }, $strip>, "writer", NoTools>; }, "fact">'.
+      Property 'most' is missing in type '{ muse: Muse<{ writer: Model; backup: Model; }, { fact: Prompt<ZodObject<{ ... dString, ZodObject<{ day: ZodPipe<ZodString, ZodTransform<number, string>>; }, $strip>, "writer", NoTools>; }, "fact">'.
+  there is no such prompt
+    TS2322 Type '"poem"' is not assignable to type '"cut" | "day" | "fact" | "look" | "shorter"'.
+  a fact has a topic
+    TS2353 Object literal may only specify known properties, and 'about' does not exist in type '{ topic: string; }'.
+  a score is not a word
+    TS2322 Type 'string' is not assignable to type 'number | boolean | Promise<number | boolean | null> | null'.
+  a fact has no author
+    TS2339 Property 'author' does not exist on type '{ title: string; text: string; }'.
+  a budget says how it is spent, and `muse.budget()` takes dollars
+    TS2353 Object literal may only specify known properties, and 'usd' does not exist in type 'Budget'.
+  a store is no place for costs
+    TS2353 Object literal may only specify known properties, and 'take' does not exist in type 'Costs'.
+src/contracts/muse.contracts.ts
+  nobody has said what it is for, so it never runs somewhere else
+    TS2367 This comparison appears to be unintentional because the types '"cut off" | "done" | "invalid" | "refused" | "too expensive" | "unavailable"' and '"running"' have no overlap.
+  nobody can stop it, so it is never stopped
+    TS2367 This comparison appears to be unintentional because the types '"cut off" | "done" | "invalid" | "refused" | "too expensive" | "unavailable"' and '"stopped"' have no overlap.
+  still nobody can stop it
+    TS2367 This comparison appears to be unintentional because the types '"cut off" | "done" | "invalid" | "refused" | "running" | "too expensive" | "unavailable"' and '"stopped"' have no overlap.
+  a stop has nothing to do with another server
+    TS2367 This comparison appears to be unintentional because the types '"cut off" | "done" | "invalid" | "refused" | "stopped" | "too expensive" | "unavailable"' and '"running"' have no overlap.
+  only `done` has data
+    TS2339 Property 'data' does not exist on type 'Answer<{ title: string; text: string; }, { for: undefined; signal: undefined; }>'.
+      Property 'data' does not exist on type '{ status: "invalid"; issues: string[]; } & Bill'.
+  `cut off` and `unavailable` are missing
+    TS2349 This expression is not callable.
+      Type 'NonExhaustiveError<({ status: "cut off"; } & Bill) | ({ status: "unavailable"; because: Because; again: { in: `${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`; }; } & Bill)>' has no call signatures.
+  there is no such prompt
+    TS2339 Property 'poem' does not exist on type '{ fact: Ask<Prompt<ZodObject<{ topic: ZodString; }, $strip>, ZodObject ... rompt<ZodString, ZodObject<{ day: ZodPipe<ZodString, ZodTransform<number, string>>; }, $strip>, "writer", NoTools>>; }'.
+  a wrong name of a field
+    TS2353 Object literal may only specify known properties, and 'about' does not exist in type '{ topic: string; }'.
+  a wrong type of a field
+    TS2322 Type 'number' is not assignable to type 'string'.
+  it needs an input
+    TS2554 Expected 1-2 arguments, but got 0.
+  there is no such option
+    TS2353 Object literal may only specify known properties, and 'id' does not exist in type '{ for?: undefined; signal?: undefined; }'.
+  a misspelled `signal` stops nothing, also beside an option that is right
+    TS2561 Object literal may only specify known properties, but 'singal' does not exist in type '{ for?: "1"; signal?: undefined; }'. Did you mean to write 'signal'?
+  a stream is not kept
+    TS2353 Object literal may only specify known properties, and 'for' does not exist in type '{ signal?: AbortSignal; }'.
+  a part of it may not be there yet
+    TS2339 Property 'partial' does not exist on type 'Writing<{ title: string; text: string; }> | Answer<{ title: string; text: string; }, { signal: AbortSignal; }>'.
+      Property 'partial' does not exist on type '{ status: "invalid"; issues: string[]; } & Bill'.
+  `writer` is not in `models`
+    TS2322 Type '{ fact: Prompt<z.ZodObject<{ topic: z.ZodString; }, z.core.$strip>, z.ZodObject<{ title: z.ZodString; te ... .ZodTransform<number, string>>; }, z.core.$strip>, "writer", NoTools>; }' is not assignable to type 'Prompts<"backup">'.
+      Type '"writer"' is not assignable to type '"backup"'.
+  a budget is in dollars
+    TS2769 No overload matches this call.
+      Object literal may only specify known properties, and 'eur' does not exist in type 'Budget'.
+  a budget of your own has no `spent`
+    TS2551 Property 'spent' does not exist on type 'Budget'. Did you mean 'spend'?
+  without `maxTokens` nobody can say what it may cost
+    TS2345 Argument of type '{ input: z.ZodObject<{ topic: z.ZodString; }, z.core.$strip>; output: z.ZodObject<{ text: z. ...  of type 'Prompt<ZodObject<{ topic: ZodString; }, $strip>, ZodObject<{ text: ZodString; }, $strip>, "writer", NoTools>'.
+      Property 'maxTokens' is missing in type '{ input: z.ZodObject<{ topic: z.ZodString; }, z.core.$strip>; output: ...  in type 'Prompt<ZodObject<{ topic: ZodString; }, $strip>, ZodObject<{ text: ZodString; }, $strip>, "writer", NoTools>'.
+  nobody would be asked
+    TS2322 Type '[]' is not assignable to type '[string, ...string[]]'.
+      Source has 0 element(s) but target requires 1.
+  the input has no such field
+    TS2339 Property 'about' does not exist on type '{ topic: string; }'.
+  a duration has a unit
+    TS2322 Type '"60"' is not assignable to type '`${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`'.
+  a stop is a stop, and not a reason for the next model
+    TS2322 Type '"stopped"' is not assignable to type 'Fallible'.
+  the output has no such field
+    TS2339 Property 'title' does not exist on type '{ text: string; }'.
+  a check says what is wrong, in words
+    TS2322 Type 'boolean' is not assignable to type 'string'.
+  the output has no JSON Schema
+    TS2322 Type 'Omit<DescribedSchema, "~standard"> & { "~standard": Omit<{ version: 1; vendor: string; validate: (value: ... : (options: { target: "draft-07"; }) => JsonSchema; }; }, "jsonSchema">; }' is not assignable to type 'DescribedSchema'.
+      Property 'jsonSchema' is missing in type 'Omit<{ version: 1; vendor: string; validate: (value: unknown) => Sta ...  }, "jsonSchema">' but required in type '{ jsonSchema: { input: (options: { target: "draft-07"; }) => JsonSchema; }; }'.
+src/contracts/testing.contracts.ts
+  a function has to write a whole one, too
+    TS2345 Argument of type '() => { title: string; }' is not assignable to parameter of type 'MockAnswer<{ title: string; text: string; }>'.
+      Property 'text' is missing in type '{ title: string; }' but required in type '{ title: string; text: string; }'.
+  nothing is written piece by piece when a model breaks
+    TS2353 Object literal may only specify known properties, and 'pause' does not exist in type 'Omit<MockOptions, "pause">'.
+  a fact has a text
+    TS2345 Argument of type '{ title: string; }' is not assignable to parameter of type 'MockAnswer<{ title: string; text: string; }>'.
+      Property 'text' is missing in type '{ title: string; }' but required in type '{ title: string; text: string; }'.
+  there is no such word
+    TS2345 Argument of type '"maybe"' is not assignable to parameter of type 'MockAnswer<"drop" | "keep">'.
+  there is no such prompt
+    TS2339 Property 'poem' does not exist on type '{ fact: (value: MockAnswer<{ title: string; text: string; }>, options? ... ned) => void; day: (value: MockAnswer<{ day: string; }>, options?: Omit<MockOptions, "prompt"> | undefined) => void; }'.
+  there is no such model
+    TS2339 Property 'editor' does not exist on type '{ writer: MockModel; backup: MockModel; }'.
+  there is no such failure
+    TS2345 Argument of type '"tired"' is not assignable to parameter of type 'Failure'.
+  a good answer has to fit
+    TS2741 Property 'text' is missing in type '{ title: string; }' but required in type '{ title: string; text: string; }'.
+  there is no such prompt
+    TS2353 Object literal may only specify known properties, and 'poem' does not exist in type 'Good<{ fact: Prompt<ZodOb ... rompt<ZodString, ZodObject<{ day: ZodPipe<ZodString, ZodTransform<number, string>>; }, $strip>, "writer", NoTools>; }>'.
+  there is no such answer
+    TS2339 Property 'tired' does not exist on type 'AnswersByStatus<{ title: string; }>'.
+src/contracts/tools.contracts.ts
+  a tool gets what its schema gives
+    TS2339 Property 'town' does not exist on type '{ city: string; }'.
+  a model has to know what it is for
+    TS2345 Argument of type '{ input: ZodObject<{ city: ZodString; }, $strip>; run: ({ city }: NoInfer<{ city: string; }>) => string; }' is not assignable to parameter of type 'Tool<ZodObject<{ city: ZodString; }, $strip>>'.
+      Property 'about' is missing in type '{ input: ZodObject<{ city: ZodString; }, $strip>; run: ({ city }: NoInfer<{ city: string; }>) => string; }' but required in type 'Tool<ZodObject<{ city: ZodString; }, $strip>>'.
+  a limit is in bytes
+    TS2322 Type 'number' is not assignable to type '{ bytes: number; }'.
+  there is no such tool
+    TS2551 Property 'wether' does not exist on type 'CallEach<{ weather: Tool<ZodObject<{ city: ZodString; }, $strip>>; day: Tool<ZodObject<{ day: ZodPipe<ZodString, ZodTransform<number, string>>; }, $strip>>; }>'. Did you mean 'weather'?
+  a model calls it with something else
+    TS2353 Object literal may only specify known properties, and 'town' does not exist in type '{ city: string; }'.
+  this prompt has no tools
+    TS2339 Property 'weather' does not exist on type 'CallEach<NoTools>'.
+  neither has this one
+    TS2339 Property 'weather' does not exist on type 'CallEach<NoTools>'.
+  this one has another one
+    TS2339 Property 'weather' does not exist on type 'CallEach<{ day: Tool<ZodObject<{ day: ZodPipe<ZodString, ZodTransform<number, string>>; }, $strip>>; }>'.
+  a function is no tool
+    TS2322 Type '() => string' is not assignable to type 'AnyTool'.
+      Type '() => string' is not assignable to type 'Omit<Tool<DescribedSchema>, "run">'.
+src/contracts/web.contracts.ts
+  A prompt that is not in the Muse cannot be open.
+    TS2769 No overload matches this call.
+      Type '"poem"' is not assignable to type '"cut" | "day" | "fact" | "look" | "shorter"'.
+  Whoever chooses a budget has to know who asks.
+    TS2345 Argument of type '{ prompt: string; }' is not assignable to parameter of type '{ prompt: string; } & { context: User; }'.
+      Property 'context' is missing in type '{ prompt: string; }' but required in type '{ context: User; }'.
+  The server is a type that somebody has to give, or nobody knows any prompt.
+    TS2345 Argument of type '{ url: string; }' is not assignable to parameter of type '"Say which server it is: createClient<typeof server>({ url })"'.
+  The same is so for a mock.
+    TS2339 Property 'answer' does not exist on type '"Say which server it is: createMockClient<typeof server>()"'.
+  JSON would carry this date as a text, and the server would refuse it every time.
+    TS2322 Type 'Date' is not assignable to type '"JSON cannot carry this value. Give the prompt an input that it can, such as z.iso.datetime() and not z.date()"'.
+  JSON has no word for a set, so it arrives empty and has no size.
+    TS18048 'dates.data.tags.size' is possibly 'undefined'.
+  A prompt that is not open is not in the client.
+    TS2339 Property 'cut' does not exist on type '{ day: <Signal extends Options["signal"] = undefined>(input: string, op ... ng; text: string; }, false> | (true extends ([Signal] extends [undefined] ? false : true) ? PublicStopped : never)>; }'.
+  A stranger hears no price.
+    TS2339 Property 'cost' does not exist on type 'PublicAnswer<{ title: string; text: string; }, false>'.
+  A stranger does not hear which model it was.
+    TS2339 Property 'model' does not exist on type 'PublicAnswer<{ title: string; text: string; }, false>'.
+  A server that keeps nothing has nothing that runs.
+    TS2367 This comparison appears to be unintentional because the types '"bad input" | "cut off" | "done" | "invalid" | "refused" | "too expensive" | "unavailable"' and '"running"' have no overlap.
+  Nobody can stop it without a signal.
+    TS2367 This comparison appears to be unintentional because the types '"bad input" | "cut off" | "done" | "invalid" | "refused" | "too expensive" | "unavailable"' and '"stopped"' have no overlap.
+  A server that keeps nothing never says `running`.
+    TS2322 Type '"running"' is not assignable to type '"bad input" | "cut off" | "done" | "invalid" | "refused" | "too expensive" | "unavailable"'.
+  The answer has the shape of the prompt.
+    TS2741 Property 'text' is missing in type '{ title: string; }' but required in type '{ title: string; text: string; }'.

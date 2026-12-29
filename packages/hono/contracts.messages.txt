@@ -1,0 +1,17 @@
+src/contracts/hono.contracts.ts
+  A prompt that is not in the Muse cannot be open.
+    TS2769 No overload matches this call.
+      Type '"poem"' is not assignable to type '"fact" | "own"'.
+  A list without a prompt opens nothing.
+    TS2769 No overload matches this call.
+      Source has 0 element(s) but target requires 1.
+  The server is a type that somebody has to give, or nobody knows any prompt.
+    TS2345 Argument of type '{ url: string; }' is not assignable to parameter of type '"Say which server it is: createClient<typeof server>({ url })"'.
+  A stranger hears no price.
+    TS2339 Property 'cost' does not exist on type 'PublicAnswer<{ title: string; text: string; }, false>'.
+  A server that keeps nothing has nothing that runs.
+    TS2367 This comparison appears to be unintentional because the types '"bad input" | "cut off" | "done" | "invalid" | "refused" | "too expensive" | "unavailable"' and '"running"' have no overlap.
+  A prompt that is not open is not in the client.
+    TS2339 Property 'own' does not exist on type '{ fact: <Signal extends Options["signal"] = undefined>(input: { topic:  ... ng; text: string; }, false> | (true extends ([Signal] extends [undefined] ? false : true) ? PublicStopped : never)>; }'.
+  The input is the one of the prompt.
+    TS2353 Object literal may only specify known properties, and 'about' does not exist in type '{ topic: string; }'.

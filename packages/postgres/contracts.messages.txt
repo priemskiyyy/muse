@@ -1,0 +1,7 @@
+src/contracts/postgres.contracts.ts
+  It needs a client.
+    TS2345 Argument of type '{}' is not assignable to parameter of type '{ sql: SqlClient; } | { driver: Driver; }'.
+  A database of Kysely is not a pool.
+    TS2741 Property 'query' is missing in type 'Kysely<Tables>' but required in type 'PgClient'.
+  An address is no client.
+    TS2322 Type 'string' is not assignable to type 'SqlClient'.

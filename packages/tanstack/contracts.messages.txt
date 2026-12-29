@@ -1,0 +1,8 @@
+src/contracts/tanstack.contracts.ts
+  Whoever does not know the price says so with `null`.
+    TS2345 Argument of type '{ adapter: AnyTextAdapter; }' is not assignable to parameter of type 'TanstackOptions'.
+      Property 'price' is missing in type '{ adapter: AnyTextAdapter; }' but required in type 'TanstackOptions'.
+  A limit is made from the tokens, and is no number.
+    TS2322 Type 'number' is not assignable to type '(tokens: number) => ModelOptions'.
+  An option belongs to the adapter, and not to Muse.
+    TS2353 Object literal may only specify known properties, and 'temperature' does not exist in type 'TanstackOptions'.

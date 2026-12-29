@@ -1,0 +1,10 @@
+src/contracts/purse.contracts.ts
+  Somebody has to pay.
+    TS2345 Argument of type '{}' is not assignable to parameter of type 'Accounts'.
+  Your own money is counted as it is, so it has no price.
+    TS2345 Argument of type '{ own: Balance<MemoryTransaction>; price: number; }' is not assignable to parameter of type 'Accounts'.
+      Property 'customer' is missing in type '{ own: Balance<MemoryTransaction>; price: number; }' but required in type '{ own?: Own; customer: Customer; price?: UnitPrice; }'.
+  An owner has several balances, and one of them pays.
+    TS2741 Property 'spend' is missing in type '{ micros: Balance<MemoryTransaction>; credits: Balance<MemoryTransaction>; }' but required in type 'Own'.
+  A price is whole units of the balance, or a function that says them.
+    TS2322 Type 'string' is not assignable to type 'UnitPrice'.
