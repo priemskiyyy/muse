@@ -1,5 +1,53 @@
 # Changelog
 
+## @priemskiyyy/muse 0.3.0 - 2026-12-30
+
+- `mustLookUp: true` in a prompt with tools: an answer counts only when a tool has run before. Everything else is `invalid`, whoever watches sees nothing of it, and the next model is asked. Three of three models on OpenRouter made an answer up in place of calling the tool, because they got a schema at the same time. [When a model must look](https://github.com/priemskiyyy/muse/blob/main/docs/tools.md#when-a-model-must-look).
+- **Breaking for an adapter of your own with tools:** `look` in `question.tools` takes the place of `isOpen`. It is `"may"` where that was `true`, `"done"` where it was `false`, and `"must"` when the model has to call something. Leave the schema out then.
+- **Breaking for tapes with tools:** record these questions again, because their fingerprint has `look` in it. All other lines of a tape stay as they are.
+
+## @priemskiyyy/muse-ai 0.3.0 - 2026-12-30
+
+- `mustLookUp`: a model that has to look something up gets `required` as its tool choice, and no schema until it has done that.
+- Two real models have answered through it, by OpenRouter.
+
+## @priemskiyyy/muse-tanstack 0.3.0 - 2026-12-30
+
+- `mustLookUp`: a model that has to look something up gets `required` as its tool choice, and no schema until it has done that.
+- Two real models have answered through it, by OpenRouter.
+
+## @priemskiyyy/muse-hono 0.3.0 - 2026-12-30
+
+No code changed. It asks for Muse 0.3.
+
+## @priemskiyyy/muse-react 0.3.0 - 2026-12-30
+
+No code changed. It asks for Muse 0.3.
+
+## @priemskiyyy/muse-effect 0.3.0 - 2026-12-30
+
+No code changed. It asks for Muse 0.3.
+
+## @priemskiyyy/muse-cli 0.3.0 - 2026-12-30
+
+No code changed. It asks for Muse 0.3.
+
+## @priemskiyyy/muse-devtools 0.3.0 - 2026-12-30
+
+No code changed. It asks for Muse 0.3.
+
+## @priemskiyyy/muse-postgres 0.3.0 - 2026-12-30
+
+No code changed. It asks for Muse 0.3.
+
+## @priemskiyyy/muse-d1 0.3.0 - 2026-12-30
+
+No code changed. It asks for Muse 0.3.
+
+## @priemskiyyy/muse-purse 0.3.0 - 2026-12-30
+
+No code changed. It asks for Muse 0.3.
+
 ## @priemskiyyy/muse 0.2.0 - 2026-12-30
 
 - **Breaking for a `Costs` of your own:** `day` of a `CostLine` is a `Day`, such as `"2026-12-28"`, and no longer any text. So check what your database gave before you hand out a line. `muse-postgres` and `muse-d1` do that now.

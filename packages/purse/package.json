@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/muse-purse",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Money for Muse that survives a restart: a budget of yours in Purse, and customers who pay for good answers only.",
   "type": "module",
   "license": "MIT",
@@ -36,7 +36,7 @@
     "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
   },
   "peerDependencies": {
-    "@priemskiyyy/muse": ">=0.2.0 <0.3",
+    "@priemskiyyy/muse": ">=0.3.0 <0.4",
     "@priemskiyyy/purse": ">=0.1.0 <0.2"
   },
   "devDependencies": {

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/muse-d1",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Kept answers of Muse in Cloudflare D1.",
   "type": "module",
   "license": "MIT",
@@ -36,7 +36,7 @@
     "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
   },
   "peerDependencies": {
-    "@priemskiyyy/muse": ">=0.2.0 <0.3"
+    "@priemskiyyy/muse": ">=0.3.0 <0.4"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261217.1",
