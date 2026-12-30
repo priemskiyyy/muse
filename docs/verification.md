@@ -5,7 +5,7 @@ description: "What each check of Muse proves, what it does not, and what nobody 
 
 # What was checked
 
-**Nobody has asked a real model through Muse yet.** That costs money, so it needs somebody with a key. [One command](#a-real-model) does it. Everything else on this page was run, and `pnpm check` runs it again.
+**Two models that cost nothing have answered through Muse, and no other one yet.** Those cost money, so that needs somebody with a key. [One command](#a-real-model) does it. Everything else on this page was run, and `pnpm check` runs it again.
 
 ## The laws
 
@@ -35,12 +35,20 @@ OpenAI refuses some schemas before it asks a model. The converter in its own SDK
 ## A real model
 
 ```sh
-OPENAI_API_KEY=... ANTHROPIC_API_KEY=... pnpm test:real
+OPENAI_API_KEY=... ANTHROPIC_API_KEY=... OPENROUTER_API_KEY=... pnpm test:real
 ```
 
-One key is enough. This asks a small model of each provider through the AI SDK and through TanStack AI, and the large one of Anthropic once. It wants a typed answer, one that grows, one that is stopped, one that is cut off, a tool, a picture, vectors, and a schema with everything that a provider may refuse. One budget of a dollar holds for all of it together. At the end it says what each question cost, so you can compare that with the bill.
+One key is enough. This asks a small model of each provider through the AI SDK and through TanStack AI, and the large one of Anthropic once. With the key for OpenRouter it asks two models that cost nothing, and the `fetch` there throws before it sends the name of any other one. It wants a typed answer, one that grows, one that is stopped, one that is cut off, a tool, a picture, vectors, and a schema with everything that a provider may refuse. One budget of a dollar holds for all of it together. At the end it says what each question cost, so you can compare that with the bill.
 
-It has run with the real SDKs and a `fetch` that is played, by hand. `pnpm check` only compiles it.
+**OpenRouter ran on 30 December 2026**, with `nvidia/nemotron-3.5-super-vl:free` and `particle-ai/particle-1:free`, through the AI SDK and through TanStack AI. Every question of the test went well with at least one of the two, but for the vectors:
+
+- A typed answer, one that grows, one that is stopped, one that is cut off after 16 tokens, a schema with every kind of field, and a model that does not exist.
+- **The tool was not called.** Both made the temperature up, and so did a third model without Muse in between. That is where [`mustLookUp`](./tools.md#when-a-model-must-look) comes from, and with it both call the tool.
+- The picture was seen by Particle. Nvidia answered 503 at that time, and Muse said `too busy`.
+- The model for vectors, `nvidia/nemotron-3.5-embed-8b:free`, answered nobody within 30 seconds, also not without Muse. So no real vectors yet.
+- Models that cost nothing are busy a lot. Muse said `too busy` then, with `429`.
+
+Effect AI asked the same two by hand on that day, for a typed answer and for one that is cut off. OpenAI and Anthropic have only run with a `fetch` that is played. `pnpm check` only compiles this test.
 
 Look up the prices in `tests/real/src/createLines.fixture.ts` first. Behind a proxy, Node needs `NODE_USE_ENV_PROXY=1`, too.
 
@@ -89,7 +97,7 @@ Its tests type the commands, against models that are played. One of them starts 
 
 A test of the question found that Ctrl-D at the question left the command waiting for ever.
 
-**Nobody has asked a real model with it.** What it says about money is what `muse` says, and that has its own laws.
+`ask`, `record` and `eval --tape` ran by hand with the two models of [OpenRouter](#a-real-model). They cost nothing, so what the command says about money has only been checked with models that are played. It is what `muse` says, and that has its own laws.
 
 ## The panel
 

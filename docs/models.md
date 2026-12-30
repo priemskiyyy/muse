@@ -7,7 +7,7 @@ description: "How to connect a model of the AI SDK or of TanStack AI, and what e
 
 Muse writes no adapter for OpenAI, Anthropic or OpenRouter. The AI SDK and TanStack AI have those, for dozens of providers, and Muse asks through them. Take the one that you have. You can also take both: the first model through one, and the second through the other.
 
-**No adapter has asked a real model yet.** The packages of the providers are the real ones in our tests, and what they get back is played:
+**Only OpenRouter was asked for real**, on 30 December 2026: two models that cost nothing, through all three SDKs. For everybody else the packages of the providers are the real ones in our tests, and what they get back is played:
 
 | Through     | Every kind of answer was played                                 | Only the question was looked at, and at most a few answers |
 | ----------- | --------------------------------------------------------------- | ---------------------------------------------------------- |
@@ -17,7 +17,7 @@ Muse writes no adapter for OpenAI, Anthropic or OpenRouter. The AI SDK and TanSt
 
 Nobody has tried any other provider. The Converse API of Bedrock is one of those, and Bedrock in Effect AI only compiles.
 
-So ask yours once before you count on it. [One command](./verification.md#a-real-model) does that for OpenAI and Anthropic, with the AI SDK and with TanStack AI.
+So ask yours once before you count on it. [One command](./verification.md#a-real-model) does that for OpenAI, Anthropic and OpenRouter, with the AI SDK and with TanStack AI.
 
 ```ts
 import { openai } from "@ai-sdk/openai";
@@ -146,6 +146,7 @@ Without it, `tanstack` throws a `MuseError`. A guess would be a limit that is no
 
 - **Reasoning is paid, too.** The tokens that a model thinks with count as `out`, and they count for `maxTokens`. A model that thinks for long may be `cut off` before it wrote a word, so give it room.
 - **Anthropic and a thinking budget in the AI SDK.** `thinking.budgetTokens` comes on top of `maxTokens`, so an answer may cost more than the worst price. Set no fixed budget there, or add it to `price` with care.
+- **Some models call no tool when they get a schema, too**, and make the answer up. [`mustLookUp`](./tools.md#when-a-model-must-look) is for that.
 - **OpenAI wants every field**, and refuses a schema where one may be missing. So Muse asks every model for every field, and lets it say `null` where your schema has `.optional()` or `.default()`. You never see that `null`: the field is missing, or your default is there. Where the schema has `.nullable()`, `null` stays.
 - **What OpenAI still refuses** is a `z.record`, a `z.tuple` and a `z.looseObject`, because not every part of them has a name. That looks like `unavailable`, with `broken` and the `code` `400`, and the next model is asked every time. Take a list of `{ name, value }` for the first one, and an object for the others.
 - **Gemini takes no field that is always `null`**, like `z.object({ value: z.null() })`. With TanStack AI the SDK of Google refuses it before it asks, and that looks like `broken`, too. Leave the field out.
