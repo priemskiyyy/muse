@@ -1,5 +1,5 @@
 import { createBudget, findRepeats, Muse } from "@priemskiyyy/muse";
-import type { Diagnostic } from "@priemskiyyy/muse";
+import type { Attempt, Cost, Diagnostic, Model } from "@priemskiyyy/muse";
 import { createLines } from "src/createLines.fixture";
 import { prompts } from "src/prompts.fixture";
 import { afterAll, describe, expect, test } from "vitest";
@@ -9,10 +9,26 @@ const budget = createBudget({ usd: 1 });
 const lines = createLines(process.env);
 const asked: { line: string; all: () => Diagnostic[] }[] = [];
 
+/** What the provider said when it gave no answer. */
+const readTrouble = (attempt: Attempt) => {
+  if (attempt.status !== "unavailable") {
+    return [];
+  }
+
+  return [attempt.because, attempt.code];
+};
+
+/** A model that costs nothing says 0, and every other one says more. */
+const isBilled = ({ tokens, usd }: Cost, { price }: Model) =>
+  tokens !== null &&
+  tokens.out > 0 &&
+  usd !== null &&
+  usd > 0 === (price !== null && price.out > 0);
+
 test("there is somebody to ask", () => {
   expect(
     lines.length,
-    "Set `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`, or both. All of it costs less than a dollar.",
+    "Set `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` or `OPENROUTER_API_KEY`, or all of them. All of it costs less than a dollar, and OpenRouter is only asked for models that cost nothing.",
   ).toBeGreaterThan(0);
 });
 
@@ -27,8 +43,7 @@ describe.each(lines)("$name", ({ embedder, name, nobody, writer }) => {
     const answer = await muse.ask.fact(input);
 
     expect(answer).toMatchObject({ status: "done" });
-    expect(answer.cost.tokens).not.toBeNull();
-    expect(answer.cost.usd).toBeGreaterThan(0);
+    expect(answer.cost).toSatisfy((cost: Cost) => isBilled(cost, writer));
     expect(answer.cost.usd).toBeLessThanOrEqual(quote?.most?.usd ?? 0);
   });
 
@@ -82,7 +97,7 @@ describe.each(lines)("$name", ({ embedder, name, nobody, writer }) => {
     const answer = await muse.ask.short({ topic: "the Moon" });
 
     expect(answer).toMatchObject({ status: "cut off" });
-    expect(answer.cost.usd).toBeGreaterThan(0);
+    expect(answer.cost).toSatisfy((cost: Cost) => isBilled(cost, writer));
   });
 
   test("sees a picture", async () => {
@@ -126,13 +141,14 @@ describe.each(lines)("$name", ({ embedder, name, nobody, writer }) => {
 
 afterAll(() => {
   const rows = asked.flatMap(({ all, line }) =>
-    all().map(({ cost, prompt, status, took }) =>
+    all().map(({ attempts, cost, prompt, status, took }) =>
       [
         line.padEnd(32),
         prompt.padEnd(8),
         status.padEnd(12),
         `${took} ms`.padStart(9),
         cost.usd === null ? "nobody knows" : `$${cost.usd.toFixed(6)}`,
+        ...attempts.flatMap(readTrouble),
       ].join("  "),
     ),
   );
