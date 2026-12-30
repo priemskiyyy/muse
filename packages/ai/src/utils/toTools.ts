@@ -2,6 +2,12 @@ import type { Toolbox } from "@priemskiyyy/muse";
 import { jsonSchema, tool } from "ai";
 import type { ToolSet } from "ai";
 
+const CHOICES: { [Look in Toolbox["look"]]: "auto" | "required" | "none" } = {
+  may: "auto",
+  must: "required",
+  done: "none",
+};
+
 /** Tools without a function, so that the AI SDK gives the calls to Muse, and asks nobody again by itself. */
 export const toTools = (box: Toolbox | undefined) => {
   if (box === undefined) {
@@ -14,7 +20,5 @@ export const toTools = (box: Toolbox | undefined) => {
     tools[name] = tool({ description: about, inputSchema: jsonSchema(json) });
   }
 
-  const toolChoice: "auto" | "none" = box.isOpen ? "auto" : "none";
-
-  return { tools, toolChoice };
+  return { tools, toolChoice: CHOICES[box.look] };
 };

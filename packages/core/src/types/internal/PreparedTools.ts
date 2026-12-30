@@ -7,4 +7,6 @@ export type PreparedTools = {
   list: Toolbox["list"];
   /** How many calls one attempt may make. */
   calls: number;
+  /** Whether an answer counts only when one of them has run. */
+  mustLookUp: boolean;
 };

@@ -3,6 +3,7 @@ import type { Heard } from "src/types/internal/Heard";
 import type { Model } from "src/types/Model";
 import type { Question } from "src/types/Question";
 import type { TooExpensive } from "src/types/TooExpensive";
+import type { Toolbox } from "src/types/Toolbox";
 import type { ToolRound } from "src/types/ToolRound";
 import type { ToolUse } from "src/types/ToolUse";
 import { addCosts } from "src/utils/internal/addCosts";
@@ -34,15 +35,45 @@ export const askInRounds = async (
     spent: (micro: number) => void;
   },
 ): Promise<Heard> => {
+  const { partial, ...asked } = question;
   const { signal } = question;
   const { price } = model;
   const tools = kit?.tools ?? null;
+
+  let hasLooked = false;
+
+  const noteLook = (use: ToolUse) => {
+    note(use);
+
+    if (use.status === "ran") {
+      hasLooked = true;
+    }
+  };
+
+  const findLook = (left: number): Toolbox["look"] => {
+    if (tools?.mustLookUp === true && !hasLooked) {
+      return "must";
+    }
+
+    if (left > 0) {
+      return "may";
+    }
+
+    return "done";
+  };
 
   const askNext = async (
     rounds: ToolRound[],
     before: { cost: Cost; left: number; spent: number },
   ): Promise<Heard> => {
     const { left } = before;
+    const look = findLook(left);
+
+    // Whatever it says now would not count, so nobody pays for it.
+    if (look === "must" && left === 0) {
+      return { status: "guessed", cost: before.cost };
+    }
+
     // Only somebody without a limit asks a model whose price nobody knows.
     const most = priceRequest({ ...question, price, tools }, rounds) ?? 0;
 
@@ -54,14 +85,20 @@ export const askInRounds = async (
     }
 
     const said = await model.ask({
-      ...question,
-      ...(kit === null
-        ? {}
-        : { tools: { list: kit.tools.list, rounds, isOpen: left > 0 } }),
+      ...asked,
+      // Nobody gets to see an answer that does not count.
+      ...(partial === undefined || look === "must" ? {} : { partial }),
+      ...(tools === null ? {} : { tools: { list: tools.list, rounds, look } }),
     });
 
     const own = readCost(said.cost);
     const cost = addCosts(before.cost, own);
+
+    const isAnswer = said.status === "said" || said.status === "garbled";
+
+    if (look === "must" && isAnswer) {
+      return { status: "guessed", cost };
+    }
 
     if (said.status !== "called") {
       return { ...said, cost };
@@ -81,10 +118,12 @@ export const askInRounds = async (
       return { status: "garbled", cost };
     }
 
-    const results = await kit.use(said.calls, { left, note, now, signal }).then(
-      (list) => ({ list }),
-      (error: unknown) => ({ error }),
-    );
+    const results = await kit
+      .use(said.calls, { left, note: noteLook, now, signal })
+      .then(
+        (list) => ({ list }),
+        (error: unknown) => ({ error }),
+      );
 
     if ("error" in results) {
       return { status: "failed", error: results.error, cost };

@@ -456,7 +456,7 @@ test("a fact grows, and a button stops it", async () => {
 
 ## Tools for the model
 
-`tools: { stock: tool({ about, input, run }) }` in a prompt lets the model look something up before it answers. A tool only reads. It never sends, pays or deletes, because two models may call it. `calls` says how often, and all calls are in the worst price. Take the user from your session and never from the model.
+`tools: { stock: tool({ about, input, run }) }` in a prompt lets the model look something up before it answers. A tool only reads. It never sends, pays or deletes, because two models may call it. `calls` says how often, and all calls are in the worst price. A model may answer without a look, and some models make something up then. `mustLookUp: true` counts an answer only when a tool has run. Take the user from your session and never from the model.
 
 ## Look
 

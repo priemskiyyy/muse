@@ -9,13 +9,15 @@ import type { ToolRound } from "src/types/ToolRound";
  * const box: Toolbox = {
  *   list: [{ name: "weather", about: "The weather in a city", json: { type: "object" } }],
  *   rounds: [],
- *   isOpen: true,
+ *   look: "may",
  * };
  * ```
  */
 export type Toolbox = {
   list: { name: string; about: string; json: JsonSchema }[];
   rounds: ToolRound[];
-  /** `false` when it may look up nothing more, and has to answer. */
-  isOpen: boolean;
+  /**
+   * It `may` look something up, or answer. It `must` when only a tool brings it further, so an answer is of no use yet and needs no schema. It is `done` when no calls are left, and has to answer.
+   */
+  look: "may" | "must" | "done";
 };

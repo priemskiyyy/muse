@@ -68,6 +68,7 @@ type Change = {
   repair?: number;
   most?: { usd: number };
   timeout?: Duration;
+  mustLookUp?: boolean;
 };
 
 test.each<[Change, string]>([
@@ -78,6 +79,8 @@ test.each<[Change, string]>([
   [{ repair: Infinity }, "repair: Infinity"],
   [{ most: { usd: NaN } }, "usd: NaN"],
   [{ most: { usd: -1 } }, "usd: -1"],
+  // It has no tools, so no answer would ever count.
+  [{ mustLookUp: true }, "mustLookUp"],
   [{ timeout: "0s" }, 'timeout: "0s"'],
   [{ timeout: "-1s" }, 'timeout: "-1s"'],
   [{ timeout: "30d" }, 'timeout: "30d"'],

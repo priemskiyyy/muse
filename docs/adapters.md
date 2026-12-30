@@ -66,7 +66,7 @@ The question has `tools` then:
 
 - `list` is what the model may call, with a JSON Schema for each input.
 - `rounds` is what it has called so far. Each one has the `results`, and the `turn` that you gave.
-- `isOpen` is `false` when no calls are left. Then the model has to answer.
+- `look` is what the model does now. It `may` call something, or answer. It `must` call something: then leave the schema out, because some models never call anything when they get one. It is `done` when no calls are left, and has to answer.
 
 When the model calls something, answer with `called`, and run nothing yourself:
 
@@ -82,7 +82,7 @@ export const said: Said = {
 };
 ```
 
-One call of `ask` is one request, or Muse would not know what a step costs. One exception fits into the worst price. A provider may be unable to take tools and a schema at once, as Groq and Cloudflare are with TanStack AI. Then an answer without a call takes a second request for its shape. Add up both costs, and ask only once when `isOpen` is `false`. `testModel` has a law for all of this, and it plays only for an adapter with `tools: true`.
+One call of `ask` is one request, or Muse would not know what a step costs. One exception fits into the worst price. A provider may be unable to take tools and a schema at once, as Groq and Cloudflare are with TanStack AI. Then an answer without a call takes a second request for its shape. Add up both costs, and ask only once when `look` is `done`. `testModel` has a law for all of this, and it plays only for an adapter with `tools: true`.
 
 ## An embedder
 
