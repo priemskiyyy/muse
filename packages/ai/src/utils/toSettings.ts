@@ -12,7 +12,10 @@ export const toSettings = (model: LanguageModel, question: Question) => {
     model,
     messages: toMessages(question),
     ...toTools(tools),
-    output: Output.object({ schema: jsonSchema(json) }),
+    // Some models answer at once when they get a schema, and never call a tool.
+    ...(tools?.look === "must"
+      ? {}
+      : { output: Output.object({ schema: jsonSchema(json) }) }),
     maxOutputTokens: maxTokens,
     // Muse counts the money of every attempt, so it has to see every one.
     maxRetries: 0,

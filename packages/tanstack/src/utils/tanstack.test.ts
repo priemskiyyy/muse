@@ -1,5 +1,5 @@
 import { Muse, prompt, say } from "@priemskiyyy/muse";
-import type { Question } from "@priemskiyyy/muse";
+import type { Question, Toolbox } from "@priemskiyyy/muse";
 import { testModel } from "@priemskiyyy/muse/testing";
 import type { ModelScene } from "@priemskiyyy/muse/testing";
 import { ollamaText } from "@tanstack/ai-ollama";
@@ -396,7 +396,7 @@ const WEATHER = {
 };
 
 const CALL = { name: "weather", input: { city: "Berlin" } };
-const OPEN = { list: [WEATHER], rounds: [], isOpen: true };
+const OPEN: Toolbox = { list: [WEATHER], rounds: [], look: "may" };
 
 /** The same answer, with other words in it. */
 const rewrite = async (answer: Response, before: string, after: string) => {
@@ -434,7 +434,7 @@ test.each(["anthropic", "gemini"] satisfies (keyof typeof CALLS)[])(
     const rounds = [{ turn, results }];
 
     expect(
-      await ask(name, { tools: { ...OPEN, rounds, isOpen: false } }),
+      await ask(name, { tools: { ...OPEN, rounds, look: "done" } }),
     ).toMatchObject({ status: "said", cost: COST });
 
     expect(requests.map(({ body }) => body.includes("c2lnbmVk"))).toEqual([
@@ -466,10 +466,36 @@ test.each(Object.entries({ ...PROTOCOLS, ...SHY }))(
       cost: { tokens: { in: 100 * count, out: 50 * count } },
     });
 
-    expect(
-      await ask(name, { tools: { ...OPEN, isOpen: false } }),
-    ).toMatchObject({ status: "said", cost: COST });
+    expect(await ask(name, { tools: { ...OPEN, look: "done" } })).toMatchObject(
+      { status: "said", cost: COST },
+    );
     expect(requests).toHaveLength(count + 1);
+  },
+);
+
+test.each([
+  "anthropic",
+  "openai-chat",
+  "openrouter",
+] satisfies (keyof typeof PROTOCOLS)[])(
+  "%s: a model that has to look something up gets no schema, or some would answer at once",
+  async (name) => {
+    const requests = connect(() =>
+      PROTOCOLS[name]({ text: "Hm", finish: "stop", tokens: TOKENS }),
+    );
+
+    // The core knows that this one was a guess.
+    expect(await ask(name, { tools: { ...OPEN, look: "must" } })).toMatchObject(
+      { status: "garbled", cost: COST },
+    );
+
+    await ask(name, { tools: OPEN });
+
+    const [must, may] = requests.map(({ body }) => body);
+
+    expect(must).toMatch(/"tool_choice":("required"|{"type":"any"})/);
+    expect(must).not.toContain("title");
+    expect(may).toContain("title");
   },
 );
 

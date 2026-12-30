@@ -40,6 +40,8 @@ export type Prompt<
   tools?: Own;
   /** How many times one attempt may call a tool. The worst price has all of them. The default is 3. */
   calls?: number;
+  /** Whether an answer counts only when a tool has run before. Some models answer at once, with something that they made up. The default is `false`. */
+  mustLookUp?: boolean;
   /** What a schema cannot say. */
   checks?: Check<NoInfer<SchemaOutput<Input>>, NoInfer<SchemaOutput<Output>>>[];
   write: (input: NoInfer<SchemaOutput<Input>>) => string | Part[];

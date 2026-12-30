@@ -6,6 +6,7 @@ import { waitUntil } from "src/testing/internal/waitUntil";
 import type { ModelScene } from "src/types/ModelScene";
 import type { ModelSuite } from "src/types/ModelSuite";
 import type { Said } from "src/types/Said";
+import type { Toolbox } from "src/types/Toolbox";
 
 const PRICE = { in: 1, out: 4, image: 0.01 };
 const VALUE = { title: "Moon", text: "It drifts away." };
@@ -189,14 +190,20 @@ export const MODEL_LAWS: { [name: string]: Law } = {
       return;
     }
 
-    for (const more of [{}, { partial: () => {} }]) {
+    const ways: { look: Toolbox["look"]; partial?: () => void }[] = [
+      { look: "may" },
+      { look: "may", partial: () => {} },
+      { look: "must" },
+    ];
+
+    for (const { look, ...more } of ways) {
       const { asked, model } = play(create, "called");
       const list = [{ ...TOOL, name: CALL.name }];
 
       const said = await model.ask(
         createTestQuestion({
           ...more,
-          tools: { list, rounds: [], isOpen: true },
+          tools: { list, rounds: [], look },
         }),
       );
 
@@ -233,7 +240,7 @@ export const MODEL_LAWS: { [name: string]: Law } = {
           tools: {
             list,
             rounds: [{ turn, results }],
-            isOpen: false,
+            look: "done",
           },
         }),
       );

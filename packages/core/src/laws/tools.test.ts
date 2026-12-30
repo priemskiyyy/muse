@@ -32,12 +32,14 @@ const SOME: unknown = expect.any(Number);
 const createCloset = ({
   calls = 2,
   look = () => ({ degrees: 5 }),
+  mustLookUp,
   most,
   price,
   repair = 0,
 }: {
   calls?: number;
   look?: (city: string, signal: AbortSignal) => unknown;
+  mustLookUp?: boolean;
   most?: { usd: number };
   price?: Price;
   repair?: number;
@@ -78,6 +80,7 @@ const createCloset = ({
         },
         calls,
         write: ({ city }) => `What do I wear in ${city}?`,
+        ...(mustLookUp === undefined ? {} : { mustLookUp }),
         ...(most === undefined ? {} : { most }),
       }),
     },
@@ -116,7 +119,7 @@ test("a model looks something up, and then it answers", async () => {
   const [first, second, third] = writer.asked;
 
   expect(first?.tools).toMatchObject({
-    isOpen: true,
+    look: "may",
     rounds: [],
     list: [
       {
@@ -127,15 +130,97 @@ test("a model looks something up, and then it answers", async () => {
       { name: "season", json: { type: "object" } },
     ],
   });
-  expect(second?.tools).toMatchObject({ isOpen: true });
+  expect(second?.tools).toMatchObject({ look: "may" });
   // Both calls are used up, so now it has to answer.
   expect(third?.tools).toMatchObject({
-    isOpen: false,
+    look: "done",
     rounds: [
       { results: [{ id: "call-1", name: "weather" }] },
       { results: [{ id: "call-2", name: "season" }] },
     ],
   });
+});
+
+test("where a model must look something up, an answer without that is a guess, and nobody sees it", async () => {
+  const { backup, muse, writer } = createCloset({ mustLookUp: true });
+
+  writer.say({ wear: "a guess" });
+  backup.call("weather", CITY);
+  backup.say(COAT);
+
+  const run = muse.stream.outfit(CITY);
+  const seen: unknown[] = [];
+
+  run.subscribe(() => seen.push(run.get()));
+
+  expect(await run.answer).toMatchObject({
+    status: "done",
+    data: COAT,
+    attempts: [
+      // It was paid all the same.
+      { model: "writer", status: "invalid", cost: { usd: ONE } },
+      {
+        model: "backup",
+        status: "said",
+        tools: [{ tool: "weather", status: "ran" }],
+      },
+    ],
+  });
+  expect(JSON.stringify(seen)).not.toContain("a guess");
+  expect(JSON.stringify(seen)).toContain('"writing","partial":{"wear"');
+  expect(writer.asked).toMatchObject([{ tools: { look: "must" } }]);
+  expect(backup.asked).toMatchObject([
+    { tools: { look: "must" } },
+    { tools: { look: "may" } },
+  ]);
+});
+
+test("a call that did not run is no look, and a model without calls is not asked for a guess", async () => {
+  const { backup, looked, muse, writer } = createCloset({ mustLookUp: true });
+
+  writer.call("weather", { city: "" });
+  writer.call("wether", CITY);
+  backup.fail("garbled");
+
+  expect(await muse.ask.outfit(CITY)).toMatchObject({
+    status: "invalid",
+    issues: ["No tool has run before the answer"],
+    attempts: [
+      { status: "invalid", cost: { usd: 2 * ONE } },
+      { status: "invalid", cost: { usd: ONE } },
+    ],
+  });
+  expect(looked).toEqual([]);
+  expect(writer.asked).toMatchObject([
+    { tools: { look: "must" } },
+    { tools: { look: "must" } },
+  ]);
+});
+
+test("a model hears that it has guessed, and looks something up", async () => {
+  const { muse, writer } = createCloset({ mustLookUp: true, repair: 1 });
+
+  writer.say({ wear: "a guess" });
+  writer.call("weather", CITY);
+  writer.say(COAT);
+
+  expect(await muse.ask.outfit(CITY)).toMatchObject({
+    status: "done",
+    data: COAT,
+    attempts: [{ status: "invalid" }, { status: "said" }],
+  });
+  expect(writer.asked[1]?.say.at(-1)).toMatchObject({
+    text: like("No tool has run before the answer"),
+  });
+});
+
+test("whoever may answer at once may do that", async () => {
+  const { muse, writer } = createCloset();
+
+  writer.say(COAT);
+
+  expect(await muse.ask.outfit(CITY)).toMatchObject({ status: "done" });
+  expect(writer.asked).toMatchObject([{ tools: { look: "may" } }]);
 });
 
 test("what a tool gives is data of somebody else", async () => {
@@ -264,7 +349,7 @@ test("a model that calls more often than it may gets no answer for the others", 
 
       const cost = { usd: null, tokens: null };
 
-      if (tools?.isOpen !== true) {
+      if (tools?.look !== "may") {
         return { status: "said", value: COAT, cost };
       }
 
@@ -821,7 +906,7 @@ test("the worst price is enough for a model that reads every byte and writes as 
     price: { in: 1, out: 4 },
     tools: true,
     ask: async ({ json, maxTokens, say, tools }) => {
-      const { isOpen = false, list, rounds = [] } = tools ?? {};
+      const { list, look = "done", rounds = [] } = tools ?? {};
       const results = rounds.map((round) => round.results);
 
       // Its own words, as long as they may be, and all the others.
@@ -834,7 +919,7 @@ test("the worst price is enough for a model that reads every byte and writes as 
         tokens: { in: read, out: maxTokens },
       };
 
-      if (!isOpen) {
+      if (look === "done") {
         return { status: "said", value: COAT, cost };
       }
 

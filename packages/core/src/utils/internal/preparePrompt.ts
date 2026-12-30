@@ -35,6 +35,7 @@ export const preparePrompt = (
     timeout = TIMEOUT,
     tools = {},
     calls = CALLS,
+    mustLookUp = false,
   } = prompt;
 
   const refuse = (problem: string, options?: ErrorOptions) =>
@@ -127,6 +128,12 @@ export const preparePrompt = (
   const prepareTools = (): PreparedTools | null => {
     const all = Object.entries(tools).map(prepareTool);
 
+    if (all.length === 0 && mustLookUp) {
+      throw refuse(
+        "has `mustLookUp` and no `tools`, so no answer would ever count.",
+      );
+    }
+
     if (all.length === 0) {
       return null;
     }
@@ -153,6 +160,7 @@ export const preparePrompt = (
         json: shape.json,
       })),
       calls,
+      mustLookUp,
     };
   };
 

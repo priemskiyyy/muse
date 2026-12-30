@@ -83,6 +83,37 @@ All of these count as a call.
 
 **The same call runs once for a question**, also when the second model makes it again. So a tool that is slow or costs money does not run twice for one answer.
 
+## When a model must look
+
+A model may answer without calling anything. Then it knew the answer, or it made it up, and `tools` in the attempt is not there. Where a guess is no use to you, say so:
+
+```ts
+import { z } from "zod";
+import { prompt, tool } from "@priemskiyyy/muse";
+
+const stock = tool({
+  about: "How many of a product are there now",
+  input: z.object({ product: z.string() }),
+  run: ({ product }) => ({ product, left: 3 }),
+});
+
+export const delivery = prompt({
+  input: z.object({ product: z.string() }),
+  output: z.object({ left: z.int().min(0) }),
+  models: ["writer", "backup"],
+  maxTokens: 300,
+  tools: { stock },
+  mustLookUp: true,
+  write: ({ product }) => `How many of ${product} are left?`,
+});
+```
+
+An answer counts only when a tool has run before. Everything else is `invalid`, with `No tool has run before the answer`, and nobody who watches a stream sees a word of it. The next model is asked, or the same one again with `repair`.
+
+**A schema can keep a model from its tools.** On 30 December 2026 we asked three models of OpenRouter for the temperature in a city, with a tool for it and with a schema for the answer. All three wrote a temperature that they had made up, and no one called the tool. Without the schema all three called it. So with `mustLookUp` Muse sends no schema before a tool has run, and says that one has to be called. Then all of them did it, and answered with what the tool had said.
+
+Some providers cannot make a model call something, such as Anthropic while the model thinks. Then the answer is `unavailable` with a `code` such as `400`. Turn the thinking off for that model, or leave `mustLookUp` out.
+
 ## When a tool fails
 
 What the model may know about it is a result. Give it back:

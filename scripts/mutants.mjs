@@ -1431,8 +1431,44 @@ export const mutants = [
   {
     name: "tools: the box never closes",
     file: `${internal}/askInRounds.ts`,
-    before: "isOpen: left > 0",
-    after: "isOpen: true",
+    before: 'return "done";',
+    after: 'return "may";',
+  },
+  {
+    name: "tools: a guess is an answer",
+    file: `${internal}/askInRounds.ts`,
+    before: 'look === "must" && isAnswer',
+    after: 'look === "done" && isAnswer',
+  },
+  {
+    name: "tools: a call that did not run is a look",
+    file: `${internal}/askInRounds.ts`,
+    before: 'use.status === "ran"',
+    after: 'use.status !== "too many"',
+  },
+  {
+    name: "tools: somebody pays for a guess",
+    file: `${internal}/askInRounds.ts`,
+    before: 'look === "must" && left === 0',
+    after: 'look === "must" && left < 0',
+  },
+  {
+    name: "tools: whoever watches sees a guess",
+    file: `${internal}/askInRounds.ts`,
+    before: 'partial === undefined || look === "must"',
+    after: "partial === undefined",
+  },
+  {
+    name: "tools: every model must look something up",
+    file: `${internal}/askInRounds.ts`,
+    before: "tools?.mustLookUp === true && !hasLooked",
+    after: "tools !== null && !hasLooked",
+  },
+  {
+    name: "tools: a prompt that nobody can answer is taken",
+    file: `${internal}/preparePrompt.ts`,
+    before: "all.length === 0 && mustLookUp",
+    after: "all.length < 0 && mustLookUp",
   },
   {
     name: "tools: calls are not counted down",
@@ -1512,8 +1548,14 @@ export const mutants = [
   {
     name: "ai: a model may call when no calls are left",
     file: `${ai}/toTools.ts`,
-    before: 'box.isOpen ? "auto" : "none"',
-    after: '"auto"',
+    before: 'done: "none"',
+    after: 'done: "auto"',
+  },
+  {
+    name: "ai: a model that has to look something up gets a schema, too",
+    file: `${ai}/toSettings.ts`,
+    before: 'tools?.look === "must"',
+    after: "tools === null",
   },
   {
     name: "ai: a call of a provider that says `stop` is a broken answer",
@@ -1544,9 +1586,15 @@ export const mutants = [
     name: "tanstack: a request without calls is one more than Muse counts",
     file: `${tanstack}/toTools.ts`,
     before: `if (
-    !isOpen &&`,
+    look === "done" &&`,
     after: `if (
     list.length === 0 &&`,
+  },
+  {
+    name: "tanstack: a model that has to look something up gets a schema, too",
+    file: `${tanstack}/run.ts`,
+    before: 'tools?.look === "must"',
+    after: "tools === null",
   },
   {
     name: "tanstack: a first request was free when the second one failed",

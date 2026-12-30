@@ -22,7 +22,7 @@ export const run = async ({
   modelOptions: ModelOptions;
   question: Question;
 }): Promise<Report> => {
-  const { json, partial, prompt } = question;
+  const { json, partial, prompt, tools } = question;
   const messages = toMessages(question);
 
   const report: Report = {
@@ -51,7 +51,8 @@ export const run = async ({
     threadId: prompt,
     messages,
     ...toTools(question, { adapter, modelOptions }),
-    outputSchema: json,
+    // Some models answer at once when they get a schema, and never call a tool.
+    ...(tools?.look === "must" ? {} : { outputSchema: json }),
     modelOptions,
     abortController: line.controller,
     wrapFetch: line.wrapFetch,

@@ -1,6 +1,12 @@
-import type { Question } from "@priemskiyyy/muse";
+import type { Question, Toolbox } from "@priemskiyyy/muse";
 import type { AnyTextAdapter } from "@tanstack/ai";
 import type { ModelOptions } from "src/types/ModelOptions";
+
+const CHOICES: { [Look in Toolbox["look"]]: "auto" | "required" | "none" } = {
+  may: "auto",
+  must: "required",
+  done: "none",
+};
 
 /**
  * Tools without a function, so that TanStack AI gives the calls to Muse.
@@ -18,19 +24,17 @@ export const toTools = (
     return {};
   }
 
-  const { isOpen, list } = tools;
+  const { list, look } = tools;
 
   if (
-    !isOpen &&
+    look === "done" &&
     adapter.supportsCombinedToolsAndSchema?.(modelOptions) !== true
   ) {
     return {};
   }
 
-  const toolChoice: "auto" | "none" = isOpen ? "auto" : "none";
-
   return {
-    toolChoice,
+    toolChoice: CHOICES[look],
     tools: list.map(({ about, json, name }) => ({
       name,
       description: about,

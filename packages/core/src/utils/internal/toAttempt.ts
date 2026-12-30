@@ -28,7 +28,7 @@ export const toAttempt = (
     return { ...seen, status, because: heard.because, cost };
   }
 
-  if (status === "said" && !isGood) {
+  if (status === "guessed" || (status === "said" && !isGood)) {
     return { ...seen, status: "invalid", cost };
   }
 

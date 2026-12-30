@@ -1,6 +1,6 @@
 import { APICallError } from "@ai-sdk/provider";
 import { say } from "@priemskiyyy/muse";
-import type { Question, Said } from "@priemskiyyy/muse";
+import type { Question, Said, Toolbox } from "@priemskiyyy/muse";
 import { testModel } from "@priemskiyyy/muse/testing";
 import type { ModelScene } from "@priemskiyyy/muse/testing";
 import { NoObjectGeneratedError, registerTelemetry } from "ai";
@@ -99,7 +99,32 @@ const WEATHER = {
   json: { type: "object", properties: { city: { type: "string" } } },
 };
 
-const TOOLS = { list: [WEATHER], rounds: [], isOpen: true };
+const TOOLS: Toolbox = { list: [WEATHER], rounds: [], look: "may" };
+
+test("a model that has to look something up gets no schema, or some would answer at once", async () => {
+  for (const way of [{}, { partial: () => {} }]) {
+    const { model, requests } = createProvider({
+      text: GOOD,
+      calls: [{ name: "weather", input: '{"city":"Berlin"}' }],
+      finish: "tool-calls",
+      tokens: TOKENS,
+    });
+
+    const { ask } = ai({ model, price: PRICE });
+
+    for (const look of ["must", "may"] satisfies Toolbox["look"][]) {
+      expect(
+        await ask(createQuestion({ ...way, tools: { ...TOOLS, look } })),
+      ).toMatchObject({ status: "called", cost: COST });
+    }
+
+    expect(requests).toMatchObject([
+      { toolChoice: { type: "required" }, tools: [{ name: "weather" }] },
+      { toolChoice: { type: "auto" }, responseFormat: { type: "json" } },
+    ]);
+    expect(requests[0]?.responseFormat?.type).not.toBe("json");
+  }
+});
 
 test("a model gets its thoughts back as they were, and the results that Muse has for it", async () => {
   for (const way of [{}, { partial: () => {} }]) {
@@ -143,7 +168,7 @@ test("a model gets its thoughts back as they were, and the results that Muse has
           tools: {
             list: [WEATHER],
             rounds: [{ turn, results }],
-            isOpen: false,
+            look: "done",
           },
         }),
       ),

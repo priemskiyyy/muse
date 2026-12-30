@@ -98,7 +98,7 @@ export class Recorder {
             json,
             maxTokens,
             tools: tools?.list,
-            isOpen: tools?.isOpen,
+            look: tools?.look,
             results: tools?.rounds.map(({ results }) => results),
           }),
         );
