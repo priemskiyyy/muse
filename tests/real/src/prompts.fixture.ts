@@ -59,6 +59,8 @@ export const prompts = {
         run: () => ({ degrees: -73.4 }),
       }),
     },
+    // Without it, three of three models on OpenRouter made something up.
+    mustLookUp: true,
     write: ({ city }) => `How warm is it in ${city}? Look it up.`,
   }),
 
