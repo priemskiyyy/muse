@@ -99,6 +99,8 @@ With the plain `fetch` of React Native it works, too. Then the answer comes at o
 
 ## On a phone
 
+The app has the client, and `new Muse` belongs on your server. There is the key of your provider, which nobody may find in an app. Hermes has no `crypto` either, which `Muse` needs for every question.
+
 What happens to the line when the app goes to the background is up to the phone. Muse does not know about it, and says `unavailable` when the line is gone:
 
 - An iPhone 12 Pro with iOS 18.3 closed it within half a second. The server stopped the model, and `unavailable` was on the screen when the app was back.
