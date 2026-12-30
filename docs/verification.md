@@ -89,7 +89,18 @@ On 29 December 2026 [the example with Expo](https://github.com/priemskiyyy/muse/
 
 An answer that was not whole was never `done`.
 
-Nobody has tried a phone that is locked, an iPad, another version of iOS or Android, a change from Wi-Fi to mobile data, or a real model behind it.
+On 30 December 2026 both phones ran the example of 0.2.0 again, with a real model that costs nothing behind the server, `nvidia/nemotron-3.5-super-vl:free` through the AI SDK. The model called a tool first, and began to write about 5 seconds after the tap:
+
+| What was done               | What was seen                                                                                                                                                                    |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Asked                       | On the iPhone it grew in 47 steps to 699 characters, on the Galaxy in 60 steps to 676, and then it was `done`                                                                    |
+| Stopped while it wrote      | `stopped` within 5 ms after the tap. The request to the provider ended in the same tenth of a second                                                                             |
+| Left the screen             | The request to the provider ended within 0.3 seconds                                                                                                                             |
+| 5 seconds in the background | The Galaxy went on and ended with 793. The iPhone was `unavailable` when it was back, and the request to the provider had ended 1.2 seconds after the app went to the background |
+| 40 seconds, only the iPhone | The same                                                                                                                                                                         |
+| Ended the app, the iPhone   | The request to the provider ended. Opened again, the app was `idle`                                                                                                              |
+
+Nobody has tried a phone that is locked, an iPad, another version of iOS or Android, or a change from Wi-Fi to mobile data.
 
 ## The command
 
