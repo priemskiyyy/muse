@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/muse-postgres",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Kept answers of Muse in PostgreSQL, for postgres.js, Bun, pg, Kysely, Drizzle and PGlite.",
   "type": "module",
   "license": "MIT",
@@ -57,7 +57,7 @@
     "test:bun": "bun test bun/"
   },
   "peerDependencies": {
-    "@priemskiyyy/muse": ">=0.2.0 <0.3",
+    "@priemskiyyy/muse": ">=0.3.0 <0.4",
     "drizzle-orm": ">=0.44.0 <1",
     "kysely": ">=0.28.11 <1"
   },

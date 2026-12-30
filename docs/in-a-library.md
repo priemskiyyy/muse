@@ -62,7 +62,7 @@ export const createTranslator = ({
 
 - **Give the answer back as it is,** with its `status`. Whoever calls you can say what an expensive or a refused answer means there, and you cannot. A library that throws, or that says `null`, takes that away.
 - **Give `diagnostics` out, too.** Nobody likes a library that spends money in silence. There is no text in them.
-- **Muse is a peer dependency,** `"@priemskiyyy/muse": ">=0.2.0 <0.3"`. With a copy of its own your library would throw another `MuseError` than the one that the app knows.
+- **Muse is a peer dependency,** `"@priemskiyyy/muse": ">=0.3.0 <0.4"`. With a copy of its own your library would throw another `MuseError` than the one that the app knows.
 - **Do not take a whole `Muse`.** Then your prompts would have to be in the app, with the names of its models.
 - **When somebody might want your library without a model,** ask for a function and not for Muse. The next part shows how that looks from the other side.
 

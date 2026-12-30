@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/muse-ai",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Models of the AI SDK for Muse, asked once and with the price that you give.",
   "type": "module",
   "license": "MIT",
@@ -36,7 +36,7 @@
     "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
   },
   "peerDependencies": {
-    "@priemskiyyy/muse": ">=0.2.0 <0.3",
+    "@priemskiyyy/muse": ">=0.3.0 <0.4",
     "ai": ">=7.0.0 <8"
   },
   "devDependencies": {
