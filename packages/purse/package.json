@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/muse-purse",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Money for Muse that survives a restart: a budget of yours in Purse, and customers who pay for good answers only.",
   "type": "module",
   "license": "MIT",

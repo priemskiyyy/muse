@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to write a prompt with a schema, models and limits, how to handle every answer, which name an answer needs to be paid once, and that attack runs over every function that asks."
   type: core
   library: "@priemskiyyy/muse"
-  library_version: "0.3.0"
+  library_version: "0.3.1"
 sources:
   - src/utils/prompt.ts
   - src/types/Answer.ts
