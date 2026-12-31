@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { createGate } from "src/laws/createGate.fixture";
 import { createWorld } from "src/laws/createWorld.fixture";
 import { MOON } from "src/laws/MOON.fixture";
@@ -460,6 +461,28 @@ describe("two who wait for one answer", () => {
       status: "done",
       cost: { usd: ONE },
     });
+  });
+
+  test("an input of another realm is the same input, and an object of a class is none", async () => {
+    const { muse, writer } = createWorld({ store: createMemoryStore() });
+
+    const ask = (source: string): unknown => {
+      const given: unknown = runInNewContext(`(${source})`);
+
+      return Reflect.apply(muse.ask.fact, undefined, [given, { for: "1" }]);
+    };
+
+    writer.say(MOON);
+
+    expect(await ask('{ topic: "x" }')).toMatchObject({ status: "done" });
+    expect(await muse.ask.fact({ topic: "x" }, { for: "1" })).toMatchObject({
+      status: "done",
+    });
+    expect(writer.asked).toHaveLength(1);
+    await expect(ask('{ topic: "y" }')).rejects.toMatchObject(ANOTHER);
+    await expect(
+      ask('new (class Mine { topic = "x" })()'),
+    ).rejects.toMatchObject({ code: "bad input" });
   });
 
   test("whoever comes while the lease is given back waits for that, and then asks", async () => {

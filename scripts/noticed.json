@@ -56,6 +56,7 @@
   "a lease is never taken again": "|units| packages/core/src/laws/once.test.ts > a lease > is taken again before the next attempt, and lost when somebody was quicker",
   "the lease is over before the model has to be": "|units| packages/core/src/laws/once.test.ts > a lease > lasts as long as the model may take, and a little longer",
   "two dates look the same": "|units| packages/core/src/utils/internal/toCanonical.test.ts > 11 two that look alike are not the same",
+  "an input of another realm cannot be compared": "|units| packages/core/src/laws/once.test.ts > two who wait for one answer > an input of another realm is the same input, and an object of a class is none",
   "two maps look the same": "|units| packages/core/src/utils/internal/toCanonical.test.ts > 0 what cannot be compared says so",
   "the order of the fields matters": "|units| packages/core/src/utils/internal/toCanonical.test.ts > the order of fields does not matter, and what is undefined is not there",
   "the store can read the question": "|units| packages/core/src/laws/once.test.ts > on two servers > the store gets a fingerprint and not the question",

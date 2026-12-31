@@ -372,6 +372,12 @@ export const mutants = [
     after: 'if (json !== null && json.value === "") {',
   },
   {
+    name: "an input of another realm cannot be compared",
+    file: `${internal}/toCanonical.ts`,
+    before: "Object.getPrototypeOf(prototype) === null",
+    after: "prototype === Object.prototype",
+  },
+  {
     name: "two maps look the same",
     file: `${internal}/toCanonical.ts`,
     before: "if (!isPlain(value)) {",
