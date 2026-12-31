@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/muse-cli",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "The muse command: one question with its price, real answers for your tests, whether a prompt is still good, and what it has cost.",
   "type": "module",
   "license": "MIT",

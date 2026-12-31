@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/muse-effect",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Muse for Effect: every bad answer as a tag, an answer that grows as a Stream, and the models of Effect AI.",
   "type": "module",
   "license": "MIT",

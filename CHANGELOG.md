@@ -1,5 +1,49 @@
 # Changelog
 
+## @priemskiyyy/muse 0.3.1 - 2026-12-31
+
+- With `for`, an input of another JavaScript realm is compared like any other. A test in Jest runs in a realm of its own, so what `await response.json()` and `structuredClone()` give there comes from another one. Such an input was a `MuseError` with "bad input", as an object of a class is. A finished app is hardly affected, because it has one realm.
+
+## @priemskiyyy/muse-ai 0.3.1 - 2026-12-31
+
+No code changed. All packages have one version.
+
+## @priemskiyyy/muse-tanstack 0.3.1 - 2026-12-31
+
+No code changed. All packages have one version.
+
+## @priemskiyyy/muse-hono 0.3.1 - 2026-12-31
+
+No code changed. All packages have one version.
+
+## @priemskiyyy/muse-react 0.3.1 - 2026-12-31
+
+No code changed. All packages have one version.
+
+## @priemskiyyy/muse-effect 0.3.1 - 2026-12-31
+
+No code changed. All packages have one version.
+
+## @priemskiyyy/muse-cli 0.3.1 - 2026-12-31
+
+No code changed. All packages have one version.
+
+## @priemskiyyy/muse-devtools 0.3.1 - 2026-12-31
+
+No code changed. All packages have one version.
+
+## @priemskiyyy/muse-postgres 0.3.1 - 2026-12-31
+
+No code changed. All packages have one version.
+
+## @priemskiyyy/muse-d1 0.3.1 - 2026-12-31
+
+No code changed. All packages have one version.
+
+## @priemskiyyy/muse-purse 0.3.1 - 2026-12-31
+
+No code changed. All packages have one version.
+
 ## @priemskiyyy/muse 0.3.0 - 2026-12-30
 
 - `mustLookUp: true` in a prompt with tools: an answer counts only when a tool has run before. Everything else is `invalid`, whoever watches sees nothing of it, and the next model is asked. Three of three models on OpenRouter made an answer up in place of calling the tool, because they got a schema at the same time. [When a model must look](https://github.com/priemskiyyy/muse/blob/main/docs/tools.md#when-a-model-must-look).

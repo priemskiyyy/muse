@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/muse-hono",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Lets strangers ask some of your Muse prompts through Hono, and tells them no price and no model.",
   "type": "module",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/muse-d1",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Kept answers of Muse in Cloudflare D1.",
   "type": "module",
   "license": "MIT",

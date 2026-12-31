@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/muse-devtools",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "A panel for your page that shows every question of a Muse: how it ended, which models were asked, what it cost and how long it took.",
   "type": "module",
   "license": "MIT",

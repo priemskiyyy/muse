@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/muse-ai",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Models of the AI SDK for Muse, asked once and with the price that you give.",
   "type": "module",
   "license": "MIT",

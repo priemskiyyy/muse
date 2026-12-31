@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/muse-postgres",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Kept answers of Muse in PostgreSQL, for postgres.js, Bun, pg, Kysely, Drizzle and PGlite.",
   "type": "module",
   "license": "MIT",
